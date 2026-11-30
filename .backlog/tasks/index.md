@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 6 |
+| Pending | 7 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 103 |
@@ -28,6 +28,7 @@
 | TSK-112 | Fix: check reports a directory or symlink with a sprite-like name as stale, but build never removes it, so check can never pass | P4 |  | 2026-11-21 |
 | TSK-114 | Fix: Folder overlap checks miss a child folder whose name starts with two dots, so moduleDir is written into the served outDir | P4 |  | 2026-11-27 |
 | TSK-115 | Fix: A color rule that matches no icon is silently ignored, for example a file-style brand/*.svg glob | P4 |  | 2026-11-27 |
+| TSK-116 | Fix: An href under a custom xlink prefix bypasses the external and missing reference checks and ships in the sprite | P3 |  | 2026-11-30 |
 
 ## Recently Completed
 
