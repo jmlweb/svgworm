@@ -43,7 +43,7 @@ Init options:
   --component             Write the Icon wiring even when no framework dependency is found
   --no-component          Skip the Icon wiring (default: written when a framework is a dependency)
   --cdn-url <https-url>   Serve sprites from a CDN on another origin (crossOrigin: inject).
-                          React and Astro only
+                          React, Astro, Vue and Svelte (writes the loader wiring)
   --no-scripts            Do not run svgworm from package.json scripts (predev/prebuild, or dev/build on Yarn 2+)
   --agents-md             Add a short svgworm section to AGENTS.md for AI agents
   -y, --yes               Take the defaults and flags without asking

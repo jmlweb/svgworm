@@ -89,6 +89,15 @@ describe('run: exit codes', () => {
     expect((await exec(['--version'])).stdout).toMatch(/^\d+\.\d+\.\d+/);
   });
 
+  it('describes init --cdn-url as working for every framework init supports (TSK-105)', async () => {
+    const { stdout } = await exec(['--help']);
+    const cdnUrlEntry = stdout
+      .slice(stdout.indexOf('--cdn-url'), stdout.indexOf('--no-scripts'))
+      .replaceAll(/\s+/g, ' ');
+    expect(cdnUrlEntry).toContain('React, Astro, Vue and Svelte');
+    expect(cdnUrlEntry).not.toContain('React and Astro only');
+  });
+
   it('exits 1 on an invalid SVG and writes nothing (R-04)', async () => {
     await put('icons/home.svg');
     await put('icons/broken.svg', '<svg');

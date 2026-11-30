@@ -4,17 +4,17 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 8 |
-| Active | 4 |
-| Blocked | 2 |
-| Complete | 102 |
+| Pending | 7 |
+| Active | 3 |
+| Blocked | 3 |
+| Complete | 103 |
 
 ## Active Tasks
 
 - TSK-019: Launch outreach for svgworm v0.1 (P2)
 - TSK-030: Target repo list and direct migration PRs (P2)
 - TSK-053: Newsletter submissions: This Week in React, React Status, JavaScript Weekly, Bytes (P2)
-- TSK-113: Fix: img-delivery icons render at 1x1 px by default because width="1em" is not a valid img dimension (P2)
+- TSK-113: Fix: img-delivery icons render at 1x1 px by default because width="1em" is not a valid img dimension (P2) [BLOCKED: criterion 6: pnpm render:check cannot finish locally because Playwright WebKit is missing system libraries (libevent-2.1-7t64, libavif16); Chromium and Firefox pass 57/0/4, the script renders its own markup so the matrix is unaffected, CI must confirm. All other gates pass.]
 
 ## Pending Tasks
 
@@ -22,7 +22,6 @@
 |----|-------|----------|------|---------|
 | TSK-020 | Kill-criteria review: launch + 12 weeks | P3 | measure, adr | 2026-10-07 |
 | TSK-034 | Move repo toolchain to TypeScript 7 at 7.1 | P3 | tooling, typescript | 2026-10-11 |
-| TSK-105 | Fix: CLI help still says --cdn-url is React and Astro only after TSK-099 | P4 |  | 2026-11-03 |
 | TSK-106 | Fix: A config file containing JSON null is accepted as an empty config | P4 |  | 2026-11-03 |
 | TSK-107 | Fix: An absolute --config path is reported as not found although the file exists | P4 |  | 2026-11-06 |
 | TSK-108 | Fix: A config file saved with a UTF-8 BOM is rejected as not valid JSON | P4 |  | 2026-11-06 |
@@ -35,6 +34,7 @@
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-105 | Fix: CLI help still says --cdn-url is React and Astro only after TSK-099 | 2026-11-30 |
 | TSK-111 | Fix: An internal reference to an id the icon does not define builds silently and the icon renders blank | 2026-11-24 |
 | TSK-110 | Fix: Config paths resolve against cwd, not the config file, though docs say relative to the config | 2026-11-21 |
 | TSK-103 | Fix: Generated Icon.vue renders nothing instead of throwing on an unknown name under NODE_ENV=production | 2026-11-18 |
@@ -44,4 +44,3 @@
 | TSK-100 | Conformance type check: generate the icons fixture from the core build | 2026-11-06 |
 | TSK-104 | Site: end-to-end worked example (one icon traced from SVG to render) | 2026-11-03 |
 | TSK-099 | Spike: crossOrigin inject sprite loader for Vue and Svelte (init --cdn-url) | 2026-10-31 |
-| TSK-093 | SVGR migration: svgworm migrate svgr codemod and guide | 2026-10-17 |
