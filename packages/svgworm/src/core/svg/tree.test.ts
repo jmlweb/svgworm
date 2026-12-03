@@ -169,6 +169,27 @@ describe('validateTree', () => {
       '<svg viewBox="0 0 1 1"><rect><animate attributeName="onload" to="x"/></rect></svg>',
       'svg/forbidden-attribute',
     ],
+    // Any prefix bound to the XLink namespace is still a link: svgo rewrites `l:href` to `href`.
+    [
+      '<svg xmlns:l="http://www.w3.org/1999/xlink" viewBox="0 0 1 1"><image l:href="https://x/a.png"/></svg>',
+      'svg/external-reference',
+    ],
+    [
+      '<svg xmlns:l="http://www.w3.org/1999/xlink" viewBox="0 0 1 1"><use l:href="#missing"/></svg>',
+      'svg/missing-reference',
+    ],
+    [
+      '<svg xmlns:l="http://www.w3.org/1999/xlink" viewBox="0 0 1 1"><a l:href="#a"><set attributeName="l:href" to="#b"/></a></svg>',
+      'svg/forbidden-attribute',
+    ],
+    [
+      '<svg xmlns:l="http://www.w3.org/1999/xlink" viewBox="0 0 1 1"><a l:href="#a"><animate attributeName="l:href" to="#b"/></a></svg>',
+      'svg/forbidden-attribute',
+    ],
+    [
+      '<svg xmlns:l="http://www.w3.org/1999/xlink" viewBox="0 0 1 1"><a l:href="data:text/html,x"/></svg>',
+      'svg/forbidden-attribute',
+    ],
     // Only raster data URLs; an SVG data URL is a document.
     [
       '<svg viewBox="0 0 1 1"><use href="data:image/svg+xml,%3Csvg%3E"/></svg>',
