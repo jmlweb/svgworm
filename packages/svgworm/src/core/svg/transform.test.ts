@@ -231,6 +231,48 @@ describe('transformIcon: references to ids the icon does not define (TSK-111)', 
     );
   });
 
+  it('rejects a dangling href under a custom XLink prefix (TSK-116)', () => {
+    expect(
+      transform(
+        '<use xmlns:l="http://www.w3.org/1999/xlink" l:href="#missing"/>',
+      ),
+    ).toStrictEqual(
+      missing(
+        '<use> l:href="#missing" points to id "missing", which the file does not define',
+      ),
+    );
+  });
+
+  it('rejects an external href under a custom XLink prefix (TSK-116)', () => {
+    expect(
+      transform(
+        '<image xmlns:l="http://www.w3.org/1999/xlink" l:href="https://x/a.png"/>',
+      ),
+    ).toStrictEqual({
+      ok: false,
+      errors: [
+        {
+          code: DiagnosticCode.EXTERNAL_REFERENCE,
+          file: 'icons/home.svg',
+          message: '<image> l:href="https://x/a.png" points outside the file',
+        },
+      ],
+    });
+  });
+
+  it('keeps an internal href under a custom XLink prefix (TSK-116)', () => {
+    const result = transform(
+      '<defs><path id="a" d="M0 0h1v1z"/></defs><use xmlns:l="http://www.w3.org/1999/xlink" l:href="#a"/>',
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    // svgo rewrites `l:href` to `href` before renameIds, so the id and the link stay in step.
+    expect(result.icon.inner).not.toContain('l:href');
+    expect(result.icon.inner).toBe(
+      '<defs><path id="home_1" d="M0 0h1v1z"/></defs><use href="#home_1"/>',
+    );
+  });
+
   it('rejects a dangling url() paint in an attribute', () => {
     expect(
       transform('<path fill="url(#grad)" d="M0 0h24v24z"/>'),

@@ -85,6 +85,10 @@ const RASTER_DATA_URL = /^data:image\/(?:png|jpe?g|gif|webp|avif)[;,]/i;
 const localName = (name: string): string =>
   name.slice(name.lastIndexOf(':') + 1).toLowerCase();
 
+// Matched on the local name, because any prefix bound to the XLink namespace (`l:href`) is a
+// link to the browser, and svgo rewrites it to a plain `href` in the sprite.
+const isLinkAttribute = (name: string): boolean => localName(name) === 'href';
+
 // CSS lets `url(` be written as `\75rl(`; scan the decoded text, not the escaped one.
 const unescapeCss = (value: string): string =>
   value.replaceAll(
@@ -156,7 +160,7 @@ const findMissingReferences = (
       checkUrls(owner, getTextContent(element));
     }
     Object.entries(element.attributes).forEach(([attribute, value]) => {
-      if (attribute === 'href' || attribute === 'xlink:href') {
+      if (isLinkAttribute(attribute)) {
         const id = /^#(.+)$/.exec(value.trim())?.[1];
         if (id !== undefined && !ids.has(id)) {
           add(
@@ -224,7 +228,7 @@ export const validateTree = (
         `<${owner}> ${attribute}="${value}" points outside the file`,
       );
     }
-    if (attribute === 'href' || attribute === 'xlink:href') {
+    if (isLinkAttribute(attribute)) {
       const target = value.trim();
       if (isExternalHref(target)) {
         add(
@@ -260,7 +264,7 @@ export const validateTree = (
     }
     if (ANIMATING_ELEMENTS.has(local)) {
       const target = (element.attributes['attributeName'] ?? '').trim();
-      if (/^(?:xlink:)?href$/i.test(target) || /^on/i.test(target)) {
+      if (isLinkAttribute(target) || /^on/i.test(target)) {
         add(
           DiagnosticCode.FORBIDDEN_ATTRIBUTE,
           `<${element.name}> animates ${target}, which could load or run something at runtime`,
