@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 7 |
+| Pending | 10 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 103 |
@@ -29,6 +29,9 @@
 | TSK-114 | Fix: Folder overlap checks miss a child folder whose name starts with two dots, so moduleDir is written into the served outDir | P4 |  | 2026-11-27 |
 | TSK-115 | Fix: A color rule that matches no icon is silently ignored, for example a file-style brand/*.svg glob | P4 |  | 2026-11-27 |
 | TSK-116 | Fix: An href under a custom xlink prefix bypasses the external and missing reference checks and ships in the sprite | P3 |  | 2026-11-30 |
+| TSK-117 | Fix: migrate svgr skips bare-package SVG imports from a pnpm node_modules as outside the configured sources | P3 |  | 2026-12-03 |
+| TSK-118 | Fix: migrate svgr carries a unitless width="24" onto Icon, so mask icons render at 0x0 and img icons lose their size | P3 |  | 2026-12-03 |
+| TSK-119 | Fix: migrate svgr rewrites a file that also has unconvertible imports, although the docs and ADR-0035 say that file is not touched | P4 |  | 2026-12-03 |
 
 ## Recently Completed
 
