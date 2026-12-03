@@ -25,7 +25,7 @@ test('the manifest is keyed by icon name', () => {
     'use' | 'img' | 'mask'
   >();
   // @ts-expect-error not an icon of the corpus
-  void manifest.icons['does-not-exist'];
+  expectTypeOf(manifest.icons['does-not-exist']);
 });
 
 test('IconName is a union of string literals', () => {
