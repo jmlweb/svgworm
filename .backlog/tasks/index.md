@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 7 |
+| Pending | 6 |
 | Active | 3 |
 | Blocked | 3 |
-| Complete | 103 |
+| Complete | 104 |
 
 ## Active Tasks
 
@@ -28,12 +28,12 @@
 | TSK-112 | Fix: check reports a directory or symlink with a sprite-like name as stale, but build never removes it, so check can never pass | P4 |  | 2026-11-21 |
 | TSK-114 | Fix: Folder overlap checks miss a child folder whose name starts with two dots, so moduleDir is written into the served outDir | P4 |  | 2026-11-27 |
 | TSK-115 | Fix: A color rule that matches no icon is silently ignored, for example a file-style brand/*.svg glob | P4 |  | 2026-11-27 |
-| TSK-116 | Fix: An href under a custom xlink prefix bypasses the external and missing reference checks and ships in the sprite | P3 |  | 2026-11-30 |
 
 ## Recently Completed
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-116 | Fix: An href under a custom xlink prefix bypasses the external and missing reference checks and ships in the sprite | 2026-12-03 |
 | TSK-105 | Fix: CLI help still says --cdn-url is React and Astro only after TSK-099 | 2026-11-30 |
 | TSK-111 | Fix: An internal reference to an id the icon does not define builds silently and the icon renders blank | 2026-11-24 |
 | TSK-110 | Fix: Config paths resolve against cwd, not the config file, though docs say relative to the config | 2026-11-21 |
@@ -43,4 +43,3 @@
 | TSK-101 | One source of truth for the Icon delivery logic across React, Astro, Vue and Svelte | 2026-11-09 |
 | TSK-100 | Conformance type check: generate the icons fixture from the core build | 2026-11-06 |
 | TSK-104 | Site: end-to-end worked example (one icon traced from SVG to render) | 2026-11-03 |
-| TSK-099 | Spike: crossOrigin inject sprite loader for Vue and Svelte (init --cdn-url) | 2026-10-31 |
