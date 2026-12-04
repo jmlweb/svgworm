@@ -1,5 +1,17 @@
 # svgworm
 
+## 0.6.1
+
+### Patch Changes
+
+- b79816f: Use absolute `sources`, `outDir` and `moduleDir` as given. `build`, `check` and `watch` wrote an absolute `outDir` or `moduleDir` to a copy of that path under the current folder, and reported an absolute source folder as not found.
+- 94556f3: `svgworm --help` no longer says `init --cdn-url` is React and Astro only. It works for React, Astro, Vue and Svelte, and writes `SvgwormLoader.astro`, `SvgwormLoader.vue` or `SvgwormLoader.svelte` next to the component, as the CLI docs say.
+- 413df5d: Describe `sources` and `dir` in the config JSON Schema as relative to the working directory (the Vite `root` for `svgworm/vite`), which is how svgworm resolves them, also for a `--config` file in another folder. The descriptions said "relative to the config".
+- 6006316: Reject an `href` under any prefix bound to the XLink namespace, not only `xlink:href`. An icon with `<image l:href="https://…">` under `xmlns:l="http://www.w3.org/1999/xlink"` now fails with `svg/external-reference`, a dangling `<use l:href="#missing">` with `svg/missing-reference`, and `<set>` or `<animate>` with `attributeName="l:href"` with `svg/forbidden-attribute`. Before, they passed validation and svgo shipped them in the sprite as a plain `href`.
+- d327a4f: Fix `img`-delivery icons (multicolor icons with gradients, masks, clip paths or filters) rendering at 1 x 1 px by default. The HTML `width` and `height` attributes of an `<img>` read `1em` as 1 pixel, so `createIcon` and the `Icon.astro`, `Icon.vue` and `Icon.svelte` that `svgworm init` writes now size the `<img>` with an inline style (`style="width:1em;height:1em"`), followed by your own `style`. The `width` and `height` props still set the size. A CSS class rule no longer resizes an `img` icon, because the inline size wins: use the props or `style`. `svgworm init` never overwrites a component file that differs from its template, so delete your generated `Icon.astro`, `Icon.vue` or `Icon.svelte` and run `svgworm init` again to get the fix. A string size needs a CSS unit (`"24px"`, not `"24"`), as on `mask` icons.
+- 8e80224: Reject an icon whose internal reference points to an id the file does not define, with the new error `svg/missing-reference`. A dangling `href="#…"`, `url(#…)` (in an attribute, a `style` attribute or a `<style>` block) or SMIL `begin`/`end` reference used to build with exit code 0 and render a blank icon. The message names the file, the element and the missing id.
+- f561905: Update the runtime dependencies `@clack/prompts` to 1.9.0 and `zod` to 4.6.7.
+
 ## 0.6.0
 
 ### Minor Changes
