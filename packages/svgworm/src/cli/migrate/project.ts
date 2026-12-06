@@ -1,6 +1,6 @@
 import type * as TypeScript from 'typescript';
 
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { readdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, isAbsolute, join, relative, resolve } from 'node:path';
@@ -32,6 +32,18 @@ export const DEFAULT_COMPONENT_FILES = [
   'src/components/icon.tsx',
   'components/icon.tsx',
 ] as const;
+
+/**
+ * The path with symlinks resolved, so an icon found through a pnpm `node_modules` link and a
+ * package import that Node resolves to the store compare equal. A missing path stays as is.
+ */
+const toRealPath = (path: string): string => {
+  try {
+    return realpathSync(path);
+  } catch {
+    return resolve(path);
+  }
+};
 
 const isInside = (parent: string, child: string): boolean => {
   const path = relative(parent, child);
@@ -75,8 +87,8 @@ export const findCodeFiles = async (
 };
 
 /**
- * The icon each source file becomes, keyed by absolute path, or why it cannot be one. Names
- * come from the core's naming rules, so they match what `build` writes.
+ * The icon each source file becomes, keyed by real absolute path, or why it cannot be one.
+ * Names come from the core's naming rules, so they match what `build` writes.
  */
 export const indexIcons = async (
   config: ResolvedConfig,
@@ -100,7 +112,7 @@ export const indexIcons = async (
   const entries = await Promise.all(
     named.map(async ({ file, result }): Promise<[string, IconLookup]> => {
       const skip = (reason: string): [string, IconLookup] => [
-        resolve(file.absolutePath),
+        toRealPath(file.absolutePath),
         { kind: 'skip', reason },
       ];
       if (!result.ok) {
@@ -117,7 +129,10 @@ export const indexIcons = async (
           'is animated; keep SVGR for it, because a <use> sprite icon cannot animate or style its inner paths',
         );
       }
-      return [resolve(file.absolutePath), { kind: 'icon', name: result.name }];
+      return [
+        toRealPath(file.absolutePath),
+        { kind: 'icon', name: result.name },
+      ];
     }),
   );
   return new Map(entries);
@@ -268,7 +283,7 @@ export const createLookup =
       return { kind: 'skip', reason: `cannot resolve "${specifier}"` };
     }
     return (
-      icons.get(resolve(target)) ?? {
+      icons.get(toRealPath(target)) ?? {
         kind: 'skip',
         reason: `is outside the configured sources (${sources.join(', ')}); add its folder to "sources"`,
       }

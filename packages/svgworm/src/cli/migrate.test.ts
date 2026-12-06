@@ -4,6 +4,7 @@ import {
   mkdtemp,
   readFile,
   rm,
+  symlink,
   writeFile,
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -177,6 +178,31 @@ describe('migrate svgr: dry run', () => {
     expect(stderr).toMatch(
       /^skip src\/app\/broken\.tsx:1 Broken from "\.\.\/icons\/broken\.svg" is not a valid icon: /m,
     );
+  });
+
+  it('converts a bare import of a package that pnpm links into node_modules', async () => {
+    await put(
+      'svgworm.config.json',
+      '{ "sources": [{ "dir": "node_modules/iconpkg/icons" }] }\n',
+    );
+    await put('components/icon.tsx', 'export const Icon = () => null;\n');
+    const store = 'node_modules/.pnpm/iconpkg@1.0.0/node_modules/iconpkg';
+    await put(`${store}/package.json`, '{ "name": "iconpkg" }\n');
+    await put(`${store}/icons/star.svg`, svg);
+    // A junction needs no privileges on Windows; elsewhere the type is ignored.
+    await symlink(
+      join(root, store),
+      join(root, 'node_modules/iconpkg'),
+      'junction',
+    );
+    await put(
+      'src/a.tsx',
+      "import Star from 'iconpkg/icons/star.svg';\nexport const A = () => <Star />;\n",
+    );
+    const { code, stdout, stderr } = await exec(['migrate', 'svgr']);
+    expect(stderr).toBe('');
+    expect(code).toBe(ExitCode.OK);
+    expect(stdout).toContain('<Star /> -> <Icon name="star" />');
   });
 
   it('exits 0 and says so when there is nothing to migrate', async () => {
