@@ -77,3 +77,4 @@
 | LRN-071 | Dangling internal id references are checked on the raw tree, before svgo | core, svg, validation, ids | active | 2026-11-24 |
 | LRN-072 | img width/height attributes parse 1em as 1px; size img icons with CSS | adapters, react, templates, img, sizing | active | 2026-11-27 |
 | LRN-073 | Match XLink href by local name, not the xlink: prefix | svg, validation, security, xlink | active | 2026-12-03 |
+| LRN-074 | createRequire().resolve returns real paths; compare symlinked paths through realpath | migrate, pnpm, symlinks, codemod | active | 2026-12-06 |
