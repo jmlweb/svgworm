@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 9 |
+| Pending | 10 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 104 |
@@ -31,6 +31,7 @@
 | TSK-117 | Fix: migrate svgr skips bare-package SVG imports from a pnpm node_modules as outside the configured sources | P3 |  | 2026-12-03 |
 | TSK-118 | Fix: migrate svgr carries a unitless width="24" onto Icon, so mask icons render at 0x0 and img icons lose their size | P3 |  | 2026-12-03 |
 | TSK-119 | Fix: migrate svgr rewrites a file that also has unconvertible imports, although the docs and ADR-0035 say that file is not touched | P4 |  | 2026-12-03 |
+| TSK-120 | Fix: A non-SVG or excluded file with an undecodable name fails the whole build | P3 |  | 2026-12-06 |
 
 ## Recently Completed
 
