@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 8 |
+| Pending | 9 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 105 |
@@ -30,6 +30,7 @@
 | TSK-115 | Fix: A color rule that matches no icon is silently ignored, for example a file-style brand/*.svg glob | P4 |  | 2026-11-27 |
 | TSK-118 | Fix: migrate svgr carries a unitless width="24" onto Icon, so mask icons render at 0x0 and img icons lose their size | P3 |  | 2026-12-03 |
 | TSK-119 | Fix: migrate svgr rewrites a file that also has unconvertible imports, although the docs and ADR-0035 say that file is not touched | P4 |  | 2026-12-03 |
+| TSK-120 | Fix: A non-SVG or excluded file with an undecodable name fails the whole build | P3 |  | 2026-12-06 |
 
 ## Recently Completed
 
