@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 10 |
+| Pending | 9 |
 | Active | 3 |
 | Blocked | 3 |
-| Complete | 105 |
+| Complete | 106 |
 
 ## Active Tasks
 
@@ -28,7 +28,6 @@
 | TSK-112 | Fix: check reports a directory or symlink with a sprite-like name as stale, but build never removes it, so check can never pass | P4 |  | 2026-11-21 |
 | TSK-114 | Fix: Folder overlap checks miss a child folder whose name starts with two dots, so moduleDir is written into the served outDir | P4 |  | 2026-11-27 |
 | TSK-115 | Fix: A color rule that matches no icon is silently ignored, for example a file-style brand/*.svg glob | P4 |  | 2026-11-27 |
-| TSK-118 | Fix: migrate svgr carries a unitless width="24" onto Icon, so mask icons render at 0x0 and img icons lose their size | P3 |  | 2026-12-03 |
 | TSK-119 | Fix: migrate svgr rewrites a file that also has unconvertible imports, although the docs and ADR-0035 say that file is not touched | P4 |  | 2026-12-03 |
 | TSK-120 | Fix: A non-SVG or excluded file with an undecodable name fails the whole build | P3 |  | 2026-12-06 |
 | TSK-121 | Fix: A source folder that cannot be read is reported as not found | P4 |  | 2026-12-09 |
@@ -37,6 +36,7 @@
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-118 | Fix: migrate svgr carries a unitless width="24" onto Icon, so mask icons render at 0x0 and img icons lose their size | 2026-12-09 |
 | TSK-117 | Fix: migrate svgr skips bare-package SVG imports from a pnpm node_modules as outside the configured sources | 2026-12-06 |
 | TSK-116 | Fix: An href under a custom xlink prefix bypasses the external and missing reference checks and ships in the sprite | 2026-12-03 |
 | TSK-105 | Fix: CLI help still says --cdn-url is React and Astro only after TSK-099 | 2026-11-30 |
@@ -46,4 +46,3 @@
 | TSK-109 | Fix: Absolute outDir and moduleDir are written under cwd, and an absolute source is reported as not found | 2026-11-15 |
 | TSK-102 | Fix: watch.test.ts 'keeps watching after a failed build' flakes on Windows CI (vi.waitFor 1 s default) | 2026-11-12 |
 | TSK-101 | One source of truth for the Icon delivery logic across React, Astro, Vue and Svelte | 2026-11-09 |
-| TSK-100 | Conformance type check: generate the icons fixture from the core build | 2026-11-06 |

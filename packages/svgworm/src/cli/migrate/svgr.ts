@@ -85,6 +85,54 @@ const BLOCKED_PROPS: Readonly<Record<string, string>> = {
 
 const collapse = (text: string): string => text.replace(/\s+/g, ' ').trim();
 
+// An inline <svg> reads width="24" as pixels, but the Icon sizes img and mask icons with
+// inline CSS, where a unitless string is invalid (RPT-025). A number is pixels everywhere.
+const SIZE_PROPS: ReadonlySet<string> = new Set(['width', 'height']);
+const UNITLESS_NUMBER = /^\d+(?:\.\d+)?$/;
+
+const stringValueOf = (
+  ts: TypeScriptApi,
+  initializer: TypeScript.JsxAttributeValue | undefined,
+): string | undefined => {
+  if (initializer === undefined) return undefined;
+  if (ts.isStringLiteral(initializer)) return initializer.text;
+  if (
+    ts.isJsxExpression(initializer) &&
+    initializer.expression !== undefined &&
+    ts.isStringLiteralLike(initializer.expression)
+  ) {
+    return initializer.expression.text;
+  }
+  return undefined;
+};
+
+/** Rewrites `width="24"` to `width={24}`; other values stay as written. */
+const sizeEdits = (
+  context: FileContext,
+  opening: TypeScript.JsxOpeningLikeElement,
+): readonly Edit[] => {
+  const { ts, source } = context;
+  return opening.attributes.properties.flatMap((property): Edit[] => {
+    if (
+      !ts.isJsxAttribute(property) ||
+      !ts.isIdentifier(property.name) ||
+      !SIZE_PROPS.has(property.name.text) ||
+      property.initializer === undefined
+    ) {
+      return [];
+    }
+    const value = stringValueOf(ts, property.initializer);
+    if (value === undefined || !UNITLESS_NUMBER.test(value)) return [];
+    return [
+      {
+        start: property.initializer.getStart(source),
+        end: property.initializer.end,
+        text: `{${String(Number(value))}}`,
+      },
+    ];
+  });
+};
+
 type Candidate = {
   readonly nameNode: TypeScript.Identifier;
   /** `ReactComponent`, or a `?react` query: a component, not a URL. */
@@ -248,6 +296,7 @@ const rewriteElement = (
       end: opening.tagName.end,
       text: `${ICON} name="${name}"`,
     },
+    ...sizeEdits(context, opening),
     // Only whitespace inside, so it becomes self-closing like any Icon.
     ...(ts.isJsxElement(element)
       ? [{ start: opening.attributes.end, end: element.end, text: ' />' }]
