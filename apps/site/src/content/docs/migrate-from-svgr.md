@@ -52,7 +52,6 @@ It reads the same `svgworm.config.json`. It scans every `.js`, `.jsx`, `.ts` and
 | `<ArrowLeft></ArrowLeft>` (`icons/arrows/left.svg`)                      | `<Icon name="arrows/left" />`                            |
 
 - **Props carry over.** `className`, `style`, `width`, `height`, `aria-*` and `title` carry over. The `Icon` takes the same SVG props, and a wrong one is a type error. Spread props (`{...props}`) carry over too, but TypeScript does not check the keys inside a spread. Check that one does not pass a `ref`, children, `fill` or `stroke`.
-- **Sizes.** A unitless numeric string such as `width="24"` becomes a number (`width={24}`), which the `Icon` reads as pixels. An inline `<svg>` reads `"24"` as pixels, but `img` and `mask` icons are sized with CSS, where `"24"` is invalid. Any other `width` or `height` (`"1em"`, `"24px"`, `{size}`) is kept as written.
 - **Imports.** It adds one `Icon` import per file and removes each `.svg` import it fully converted. A URL import (`import logoUrl from './logo.svg'` used as `<img src={logoUrl}>`) is not SVGR, so it stays.
 - **Formatting.** It only replaces text, so your formatting is kept. Run your formatter on the changed files afterwards.
 - **Re-running.** Running it again is safe. It finds nothing left to convert.

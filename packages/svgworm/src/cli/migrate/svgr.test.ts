@@ -122,45 +122,6 @@ describe('migrateSvgr: conversions', () => {
     );
   });
 
-  it('rewrites a unitless numeric string width or height to a number, so img and mask icons keep their size', () => {
-    const result = migrate(
-      [
-        "import Logo from './logo.svg';",
-        '',
-        'export const D = () => (',
-        '  <>',
-        '    <Logo width="24" height="24" />',
-        "    <Logo width={'1.5'} height='16' className=\"x\" />",
-        '    <Logo width="1em" height="24px" />',
-        '    <Logo width="08" height={size} />',
-        '  </>',
-        ');',
-        '',
-      ].join('\n'),
-    );
-    expect(result.output).toBe(
-      [
-        "import { Icon } from '../components/icon';",
-        '',
-        'export const D = () => (',
-        '  <>',
-        '    <Icon name="logo" width={24} height={24} />',
-        '    <Icon name="logo" width={1.5} height={16} className="x" />',
-        '    <Icon name="logo" width="1em" height="24px" />',
-        '    <Icon name="logo" width={8} height={size} />',
-        '  </>',
-        ');',
-        '',
-      ].join('\n'),
-    );
-    expect(result.changes[0]).toEqual({
-      line: 5,
-      from: '<Logo width="24" height="24" />',
-      to: '<Icon name="logo" width={24} height={24} />',
-    });
-    expect(result.skipped).toEqual([]);
-  });
-
   it('reuses an existing Icon import and removes every converted svg import', () => {
     const result = migrate(
       [
