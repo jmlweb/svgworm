@@ -78,3 +78,4 @@
 | LRN-072 | img width/height attributes parse 1em as 1px; size img icons with CSS | adapters, react, templates, img, sizing | active | 2026-11-27 |
 | LRN-073 | Match XLink href by local name, not the xlink: prefix | svg, validation, security, xlink | active | 2026-12-03 |
 | LRN-074 | createRequire().resolve returns real paths; compare symlinked paths through realpath | migrate, pnpm, symlinks, codemod | active | 2026-12-06 |
+| LRN-075 | A red main run can be macOS runner cancellations, not the merged change | ci, macos, flaky | active | 2026-12-12 |
