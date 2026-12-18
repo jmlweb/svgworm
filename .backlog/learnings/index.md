@@ -79,3 +79,4 @@
 | LRN-073 | Match XLink href by local name, not the xlink: prefix | svg, validation, security, xlink | active | 2026-12-03 |
 | LRN-074 | createRequire().resolve returns real paths; compare symlinked paths through realpath | migrate, pnpm, symlinks, codemod | active | 2026-12-06 |
 | LRN-075 | A red main run can be macOS runner cancellations, not the merged change | ci, macos, flaky | active | 2026-12-12 |
+| LRN-076 | Stat an undecodable file name through a Buffer path, not the lossy string | core, discovery, unicode, fs | active | 2026-12-18 |

@@ -1,5 +1,5 @@
 import { lstat, readdir, stat } from 'node:fs/promises';
-import { join, posix, relative, resolve } from 'node:path';
+import { join, posix, relative, resolve, sep } from 'node:path';
 
 import { comparePaths, toDisplayPath } from './collisions.ts';
 import { toSourceSpec, type SourceSpec } from './config/schema.ts';
@@ -69,7 +69,15 @@ const walk = async (
     const entryRelative = relative === '' ? name : `${relative}/${name}`;
     const displayPath = toDisplayPath(`${sourcePrefix}/${entryRelative}`);
     if (!isValid) {
-      // Report only names that could have been icons or folders of icons.
+      // Report only names that could have been icons or folders of icons. The filter runs on
+      // the lossy name: an undecodable byte never matches a glob character it isn't.
+      const stats = await lstat(
+        Buffer.concat([Buffer.from(`${directory}${sep}`), bytes]),
+      );
+      const couldBeIcon =
+        stats.isDirectory() ||
+        (stats.isFile() && isSvgName(name) && out.keep(entryRelative));
+      if (!couldBeIcon) continue;
       out.errors.push({
         code: DiagnosticCode.INVALID_PATH_ENCODING,
         file: displayPath,
