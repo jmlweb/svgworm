@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 9 |
+| Pending | 10 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 106 |
@@ -31,6 +31,7 @@
 | TSK-119 | Fix: migrate svgr rewrites a file that also has unconvertible imports, although the docs and ADR-0035 say that file is not touched | P4 |  | 2026-12-03 |
 | TSK-120 | Fix: A non-SVG or excluded file with an undecodable name fails the whole build | P3 |  | 2026-12-06 |
 | TSK-121 | Fix: A source folder that cannot be read is reported as not found | P4 |  | 2026-12-09 |
+| TSK-122 | Fix: include and exclude globs miss a file whose name is NFD on disk, so an excluded icon is still built | P3 |  | 2026-12-18 |
 
 ## Recently Completed
 
