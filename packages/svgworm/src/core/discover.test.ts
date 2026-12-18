@@ -150,6 +150,63 @@ describe('discoverSvgFiles', () => {
     expect(result.errors[0]?.code).toBe('path/invalid-encoding');
   });
 
+  /** Writes `icons/<prefix><0xe9><suffix>`, or returns false where the file system refuses. */
+  const writeUndecodable = async (
+    prefix: string,
+    suffix: string,
+  ): Promise<boolean> => {
+    await mkdir(join(root, 'icons'), { recursive: true });
+    const path = Buffer.concat([
+      Buffer.from(`${join(root, 'icons')}/${prefix}`),
+      Buffer.from([0xe9]),
+      Buffer.from(suffix),
+    ]);
+    try {
+      await writeFile(path, '<svg/>');
+      return true;
+    } catch {
+      return false; // macOS and Windows file systems reject invalid names.
+    }
+  };
+
+  it('ignores a non-.svg file with a name that is not valid UTF-8', async (context) => {
+    if (!(await writeUndecodable('notes-caf', '.txt'))) return context.skip();
+    await touch('icons/house.svg');
+    const result = await discoverSvgFiles(root, ['icons']);
+    expect(result.files.map((file) => file.relativePath)).toEqual([
+      'house.svg',
+    ]);
+    expect(result.errors).toEqual([]);
+  });
+
+  it('ignores an excluded file with a name that is not valid UTF-8', async (context) => {
+    await mkdir(join(root, 'icons', 'draft'), { recursive: true });
+    if (!(await writeUndecodable('draft/caf', '.svg'))) return context.skip();
+    await touch('icons/house.svg');
+    const excluded = await discoverSvgFiles(root, [
+      { dir: 'icons', exclude: ['draft/**'] },
+    ]);
+    expect(excluded.errors).toEqual([]);
+    const notIncluded = await discoverSvgFiles(root, [
+      { dir: 'icons', include: ['house.svg'] },
+    ]);
+    expect(notIncluded.errors).toEqual([]);
+    expect(notIncluded.files.map((file) => file.relativePath)).toEqual([
+      'house.svg',
+    ]);
+  });
+
+  it('still reports an undecodable .svg name that include and exclude keep', async (context) => {
+    if (!(await writeUndecodable('caf', '.svg'))) return context.skip();
+    const result = await discoverSvgFiles(root, [
+      { dir: 'icons', include: ['*.svg'], exclude: ['draft/**'] },
+    ]);
+    expect(result.files).toEqual([]);
+    expect(result.errors.map((error) => error.code)).toEqual([
+      'path/invalid-encoding',
+    ]);
+  });
+
   it('fails when a source folder does not exist', async () => {
     await expect(discoverSvgFiles(root, ['missing'])).rejects.toThrow(
       /source folder/,
