@@ -45,14 +45,21 @@ type Walk = {
 /**
  * `include` and `exclude` are globs on the path inside the source folder (output contract
  * naming input), matched with `path.matchesGlob`: `*`, `**`, `?`, `[…]` and `{a,b}`.
+ * Both sides are compared in NFC, like naming, so the on-disk Unicode form of a name (NFD on
+ * some file systems) never decides whether a file is kept.
  */
 const toFilter = (source: SourceSpec): Walk['keep'] => {
-  const { include, exclude } = source;
+  const include = source.include?.map((glob) => glob.normalize('NFC'));
+  const exclude = source.exclude?.map((glob) => glob.normalize('NFC'));
   const matches = (globs: readonly string[], path: string): boolean =>
     globs.some((glob) => posix.matchesGlob(path, glob));
-  return (path) =>
-    (include === undefined || matches(include, path)) &&
-    (exclude === undefined || !matches(exclude, path));
+  return (rawPath) => {
+    const path = rawPath.normalize('NFC');
+    return (
+      (include === undefined || matches(include, path)) &&
+      (exclude === undefined || !matches(exclude, path))
+    );
+  };
 };
 
 const walk = async (

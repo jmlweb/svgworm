@@ -53,6 +53,21 @@ describe('check', () => {
     },
   );
 
+  it('selects the same files as build for an NFD name and an NFC exclude glob', async () => {
+    await put('icons/home.svg');
+    await put(`icons/${'café'.normalize('NFD')}.svg`);
+    const excluding = resolveConfig(
+      { sources: [{ dir: 'icons', exclude: ['café.svg'.normalize('NFC')] }] },
+      root,
+    );
+    const built = await build(excluding);
+    if (!built.ok) throw new Error(JSON.stringify(built.errors));
+    expect(built.manifest.icons.map((icon) => icon.name)).toEqual(['home']);
+    const result = await check(excluding);
+    if (!result.ok) throw new Error(JSON.stringify(result.errors));
+    expect(result.upToDate).toBe(true);
+  });
+
   it('reports every file as missing before the first build', async () => {
     await put('icons/home.svg');
     const result = await check(config());
