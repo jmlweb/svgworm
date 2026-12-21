@@ -61,6 +61,37 @@ describe('discoverSvgFiles: include and exclude', () => {
     expect(plain.files).toHaveLength(5);
   });
 
+  it('matches an NFD file name on disk against NFC globs', async () => {
+    const nfdName = `${'café'.normalize('NFD')}.svg`;
+    await touch(`pkg/icons/${nfdName}`);
+    const nfcGlob = 'café.svg'.normalize('NFC');
+
+    const included = await discoverSvgFiles(root, [
+      { dir: 'pkg/icons', include: [nfcGlob] },
+    ]);
+    expect(
+      included.files.map((file) => file.relativePath.normalize('NFC')),
+    ).toEqual(['café.svg'.normalize('NFC')]);
+
+    const excluded = await discoverSvgFiles(root, [
+      { dir: 'pkg/icons', exclude: [nfcGlob] },
+    ]);
+    expect(
+      excluded.files.map((file) => file.relativePath.normalize('NFC')),
+    ).not.toContain('café.svg'.normalize('NFC'));
+  });
+
+  it('matches an NFC file name on disk against NFD globs', async () => {
+    await touch(`pkg/icons/${'café'.normalize('NFC')}.svg`);
+    const nfdGlob = `caf*${'é'.normalize('NFD')}.svg`;
+    const result = await discoverSvgFiles(root, [
+      { dir: 'pkg/icons', include: [nfdGlob] },
+    ]);
+    expect(
+      result.files.map((file) => file.relativePath.normalize('NFC')),
+    ).toEqual(['café.svg'.normalize('NFC')]);
+  });
+
   it('follows a source folder that is itself a symlink (pnpm packages)', async () => {
     await symlink(join(root, 'pkg'), join(root, 'linked'), 'dir');
     const result = await discoverSvgFiles(root, [

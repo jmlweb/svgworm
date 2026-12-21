@@ -92,6 +92,34 @@ describe('watch', () => {
     expect(watcher.closed).toEqual([join(root, 'icons')]);
   });
 
+  it('leaves out an NFD-named file that an NFC exclude glob matches', async () => {
+    await put('icons/home.svg');
+    await put(`icons/${'café'.normalize('NFD')}.svg`);
+    const results: BuildResult[] = [];
+    const controller = new AbortController();
+    const done = watch(
+      resolveConfig(
+        { sources: [{ dir: 'icons', exclude: ['café.svg'.normalize('NFC')] }] },
+        root,
+      ),
+      {
+        onResult: (result) => results.push(result),
+        createWatcher: fakeWatcher().factory,
+        debounceMs: 5,
+        signal: controller.signal,
+      },
+    );
+    await vi.waitFor(() => {
+      expect(results).toHaveLength(1);
+    }, settled);
+    controller.abort();
+    await done;
+    const first = results[0];
+    expect(first?.ok && first.manifest.icons.map((icon) => icon.name)).toEqual([
+      'home',
+    ]);
+  });
+
   it('ignores changes to files that are not svg', async () => {
     await put('icons/home.svg');
     const results: BuildResult[] = [];
