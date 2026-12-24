@@ -81,3 +81,4 @@
 | LRN-075 | A red main run can be macOS runner cancellations, not the merged change | ci, macos, flaky | active | 2026-12-12 |
 | LRN-076 | Stat an undecodable file name through a Buffer path, not the lossy string | core, discovery, unicode, fs | active | 2026-12-18 |
 | LRN-077 | path.matchesGlob compares code units, so NFD file names miss NFC globs | core, unicode, globs | active | 2026-12-21 |
+| LRN-078 | svgo's parser accepts nodes next to the root element; never slice its serialized output | core, svg, svgo, validation, security | active | 2026-12-24 |
