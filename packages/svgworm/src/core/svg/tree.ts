@@ -77,7 +77,7 @@ export const mutateSvgTree = <T>(
   return { data, result: outcome.value };
 };
 
-// svgo trees are mutable by design and plugins edit them in place, so these two helpers are
+// svgo trees are mutable by design and plugins edit them in place, so these helpers are
 // the only places that write to a node.
 export const setAttribute = (
   element: XastElement,
@@ -95,6 +95,14 @@ export const removeAttribute = (element: XastElement, name: string): void => {
 export const removeChild = (parent: XastParent, child: XastChild): void => {
   // eslint-disable-next-line no-param-reassign
   parent.children = parent.children.filter((candidate) => candidate !== child);
+};
+
+export const replaceChildren = (
+  parent: XastParent,
+  children: readonly XastChild[],
+): void => {
+  // eslint-disable-next-line no-param-reassign
+  parent.children = [...children];
 };
 
 export const isElement = (node: XastChild | XastRoot): node is XastElement =>

@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 9 |
+| Pending | 8 |
 | Active | 3 |
 | Blocked | 3 |
-| Complete | 108 |
+| Complete | 109 |
 
 ## Active Tasks
 
@@ -30,12 +30,12 @@
 | TSK-115 | Fix: A color rule that matches no icon is silently ignored, for example a file-style brand/*.svg glob | P4 |  | 2026-11-27 |
 | TSK-119 | Fix: migrate svgr rewrites a file that also has unconvertible imports, although the docs and ADR-0035 say that file is not touched | P4 |  | 2026-12-03 |
 | TSK-121 | Fix: A source folder that cannot be read is reported as not found | P4 |  | 2026-12-09 |
-| TSK-123 | Fix: A second root element in an SVG skips validation and is written into the sprite, which breaks the whole sprite | P2 |  | 2026-12-21 |
 
 ## Recently Completed
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-123 | Fix: A second root element in an SVG skips validation and is written into the sprite, which breaks the whole sprite | 2026-12-24 |
 | TSK-122 | Fix: include and exclude globs miss a file whose name is NFD on disk, so an excluded icon is still built | 2026-12-21 |
 | TSK-120 | Fix: A non-SVG or excluded file with an undecodable name fails the whole build | 2026-12-18 |
 | TSK-118 | Fix: migrate svgr carries a unitless width="24" onto Icon, so mask icons render at 0x0 and img icons lose their size | 2026-12-12 |
@@ -45,4 +45,3 @@
 | TSK-111 | Fix: An internal reference to an id the icon does not define builds silently and the icon renders blank | 2026-11-24 |
 | TSK-110 | Fix: Config paths resolve against cwd, not the config file, though docs say relative to the config | 2026-11-21 |
 | TSK-103 | Fix: Generated Icon.vue renders nothing instead of throwing on an unknown name under NODE_ENV=production | 2026-11-18 |
-| TSK-109 | Fix: Absolute outDir and moduleDir are written under cwd, and an absolute source is reported as not found | 2026-11-15 |

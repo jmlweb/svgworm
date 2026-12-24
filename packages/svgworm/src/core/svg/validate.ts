@@ -2,6 +2,7 @@ import { DiagnosticCode, type Diagnostic } from '../errors.ts';
 import {
   getDocumentElement,
   getTextContent,
+  isElement,
   walkElements,
   type XastElement,
   type XastRoot,
@@ -209,6 +210,15 @@ export const validateTree = (
   const add = (code: Diagnostic['code'], message: string): void => {
     errors.push({ code, file, message });
   };
+  // svgo's parser accepts a second top-level element, which XML does not allow. The checks
+  // below only cover the root, so nothing next to it may get past this point (TSK-123).
+  const extraRoot = root.children.filter(isElement)[1];
+  if (extraRoot !== undefined) {
+    add(
+      DiagnosticCode.INVALID_XML,
+      `more than one root element: <${extraRoot.name}> follows the root <svg>`,
+    );
+  }
   const check = (owner: string, attribute: string, value: string): void => {
     if (runsScript(value)) {
       add(

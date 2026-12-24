@@ -22,6 +22,7 @@ import {
   describeParseError,
   getDocumentElement,
   removeAttribute,
+  replaceChildren,
   SERIALIZE_OPTIONS,
   walkElements,
 } from './tree.ts';
@@ -69,14 +70,6 @@ const isRootOnly = (name: string): boolean =>
   name === 'xmlns' ||
   name.startsWith('xmlns:') ||
   name.startsWith('xml:');
-
-const EMPTY_ROOT = '<svg/>';
-
-const sliceInner = (serialized: string): string => {
-  if (serialized === EMPTY_ROOT) return '';
-  // The root has no attributes at this point, so its tags are exactly `<svg>` and `</svg>`.
-  return serialized.slice('<svg>'.length, serialized.length - '</svg>'.length);
-};
 
 const fail = (errors: readonly Diagnostic[]): TransformResult => ({
   ok: false,
@@ -176,6 +169,7 @@ export const transformIcon = (input: TransformInput): TransformResult => {
     fn: (root) => {
       stage = Stage.SVGWORM;
       const document = getDocumentElement(root);
+      if (document === undefined) throw new Error('svgo removed the root');
       const classification = classifyIcon(root);
       const isForced = input.mode === ColorMode.MONO;
       if (isForced && classification.flags.length > 0) {
@@ -201,13 +195,12 @@ export const transformIcon = (input: TransformInput): TransformResult => {
 
       // Checked while the root still carries its attributes: a filter or mask can sit there.
       const hasReferences = hasUrlReferences(root);
-      const attributes = Object.entries(document?.attributes ?? {}).filter(
+      const attributes = Object.entries(document.attributes).filter(
         ([name]) => !isRootOnly(name),
       );
-      // Leave `<svg>` bare so the inner markup can be sliced out of the serialization.
-      Object.keys(document?.attributes ?? {}).forEach((name) => {
-        if (document !== undefined) removeAttribute(document, name);
-      });
+      // Serialize only the children of the root: the symbol replaces the `<svg>` tag, and
+      // whatever sits next to the root (a processing instruction, for one) has no place in it.
+      replaceChildren(root, document.children);
       outcome = {
         color: isRecolored ? ColorKind.MONO : ColorKind.MULTICOLOR,
         hasReferences,
@@ -217,9 +210,9 @@ export const transformIcon = (input: TransformInput): TransformResult => {
     },
   };
 
-  let serialized: string;
+  let inner: string;
   try {
-    serialized = optimize(decoded.text, {
+    inner = optimize(decoded.text, {
       multipass: false,
       js2svg: SERIALIZE_OPTIONS,
       plugins: [
@@ -255,7 +248,7 @@ export const transformIcon = (input: TransformInput): TransformResult => {
       delivery: toDelivery(color, hasReferences),
       licenses,
       attributes,
-      inner: sliceInner(serialized),
+      inner,
     },
   };
 };
