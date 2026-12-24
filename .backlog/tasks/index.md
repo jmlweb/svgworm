@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 9 |
+| Pending | 12 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 108 |
@@ -31,6 +31,9 @@
 | TSK-119 | Fix: migrate svgr rewrites a file that also has unconvertible imports, although the docs and ADR-0035 say that file is not touched | P4 |  | 2026-12-03 |
 | TSK-121 | Fix: A source folder that cannot be read is reported as not found | P4 |  | 2026-12-09 |
 | TSK-123 | Fix: A second root element in an SVG skips validation and is written into the sprite, which breaks the whole sprite | P2 |  | 2026-12-21 |
+| TSK-124 | Fix: A mono icon whose mask inherits an explicit fill renders blank, because the recolor changes the mask paint | P3 |  | 2026-12-24 |
+| TSK-125 | Fix: A triangular clipPath is treated as a full-viewBox rectangle and removed, so the icon renders unclipped | P3 |  | 2026-12-24 |
+| TSK-126 | Fix: A mono icon painted with a translucent color loses its alpha and renders fully opaque | P3 |  | 2026-12-24 |
 
 ## Recently Completed
 
