@@ -343,3 +343,44 @@ describe('transformIcon: references to ids the icon does not define (TSK-111)', 
     expect(result.ok).toBe(true);
   });
 });
+
+describe('transformIcon: more than one top-level element (TSK-123)', () => {
+  const first =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg>';
+  const transform = (markup: string) =>
+    transformIcon({ ...input, content: new TextEncoder().encode(markup) });
+
+  it.each([
+    ['a trailing <svg/>', '<svg/>', 'svg'],
+    ['a trailing <g/>', '<g/>', 'g'],
+    ['an event handler', '<svg><svg onload="alert(1)"/></svg>', 'svg'],
+    [
+      'an external href',
+      '<svg><image href="https://evil.example/x.png"/></svg>',
+      'svg',
+    ],
+    ['a second root after a comment', '\n<!-- next -->\n<svg/>', 'svg'],
+  ])('rejects %s', (_, extra, name) => {
+    expect(transform(first + extra)).toStrictEqual({
+      ok: false,
+      errors: [
+        {
+          code: DiagnosticCode.INVALID_XML,
+          file: 'icons/home.svg',
+          message: `more than one root element: <${name}> follows the root <svg>`,
+        },
+      ],
+    });
+  });
+
+  it('emits only the children of the root when other nodes sit next to it', () => {
+    expect(
+      transform(`<?xml-stylesheet href="a.css"?>${first}<!-- end -->`),
+    ).toStrictEqual(transform(first));
+  });
+
+  it('emits nothing for an empty root', () => {
+    const result = transform('<svg viewBox="0 0 24 24"></svg>');
+    expect(result.ok && result.icon.inner).toBe('');
+  });
+});
