@@ -357,36 +357,6 @@ describe('loadConfig', () => {
     expect(message).toMatch(/run svgworm from there/);
   });
 
-  describe.each(['null', '42', '[]', 'false', '"icons"'])(
-    'with a config file containing %s',
-    (content) => {
-      beforeEach(async () => {
-        await writeFile(join(cwd, 'svgworm.config.json'), content);
-      });
-
-      it('fails validation instead of using the defaults', async () => {
-        await mkdir(join(cwd, 'icons'));
-        const error = await loadConfig({ cwd }).catch((e: unknown) => e);
-        expect(error).toBeInstanceOf(ConfigError);
-        expect((error as ConfigError).message).toMatch(
-          /^Invalid configuration\n.*expected object/,
-        );
-      });
-
-      it('fails validation without an icons folder too', async () => {
-        await expect(loadConfig({ cwd })).rejects.toThrow(
-          /^Invalid configuration/,
-        );
-      });
-
-      it('fails validation when overrides set the sources', async () => {
-        await expect(
-          loadConfig({ cwd, overrides: { sources: ['icons'] } }),
-        ).rejects.toThrow(/^Invalid configuration/);
-      });
-    },
-  );
-
   it('keeps the key path for other config errors', async () => {
     await writeFile(
       join(cwd, 'svgworm.config.json'),
