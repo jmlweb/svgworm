@@ -4,10 +4,10 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 9 |
+| Pending | 8 |
 | Active | 3 |
 | Blocked | 3 |
-| Complete | 108 |
+| Complete | 109 |
 
 ## Active Tasks
 
@@ -22,7 +22,6 @@
 |----|-------|----------|------|---------|
 | TSK-020 | Kill-criteria review: launch + 12 weeks | P3 | measure, adr | 2026-10-07 |
 | TSK-034 | Move repo toolchain to TypeScript 7 at 7.1 | P3 | tooling, typescript | 2026-10-11 |
-| TSK-106 | Fix: A config file containing JSON null is accepted as an empty config | P4 |  | 2026-11-03 |
 | TSK-107 | Fix: An absolute --config path is reported as not found although the file exists | P4 |  | 2026-11-06 |
 | TSK-108 | Fix: A config file saved with a UTF-8 BOM is rejected as not valid JSON | P4 |  | 2026-11-06 |
 | TSK-112 | Fix: check reports a directory or symlink with a sprite-like name as stale, but build never removes it, so check can never pass | P4 |  | 2026-11-21 |
@@ -36,6 +35,7 @@
 
 | ID | Title | Completed |
 |----|-------|-----------|
+| TSK-106 | Fix: A config file containing JSON null is accepted as an empty config | 2026-12-27 |
 | TSK-122 | Fix: include and exclude globs miss a file whose name is NFD on disk, so an excluded icon is still built | 2026-12-21 |
 | TSK-120 | Fix: A non-SVG or excluded file with an undecodable name fails the whole build | 2026-12-18 |
 | TSK-118 | Fix: migrate svgr carries a unitless width="24" onto Icon, so mask icons render at 0x0 and img icons lose their size | 2026-12-12 |
@@ -45,4 +45,3 @@
 | TSK-111 | Fix: An internal reference to an id the icon does not define builds silently and the icon renders blank | 2026-11-24 |
 | TSK-110 | Fix: Config paths resolve against cwd, not the config file, though docs say relative to the config | 2026-11-21 |
 | TSK-103 | Fix: Generated Icon.vue renders nothing instead of throwing on an unknown name under NODE_ENV=production | 2026-11-18 |
-| TSK-109 | Fix: Absolute outDir and moduleDir are written under cwd, and an absolute source is reported as not found | 2026-11-15 |
