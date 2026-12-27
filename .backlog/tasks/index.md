@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 9 |
+| Pending | 12 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 108 |
@@ -31,6 +31,9 @@
 | TSK-119 | Fix: migrate svgr rewrites a file that also has unconvertible imports, although the docs and ADR-0035 say that file is not touched | P4 |  | 2026-12-03 |
 | TSK-121 | Fix: A source folder that cannot be read is reported as not found | P4 |  | 2026-12-09 |
 | TSK-123 | Fix: A second root element in an SVG skips validation and is written into the sprite, which breaks the whole sprite | P2 |  | 2026-12-21 |
+| TSK-127 | Fix: An attribute with a custom namespace prefix leaves the sprite not well-formed, so the icons after it render blank | P2 |  | 2026-12-27 |
+| TSK-128 | Fix: An external URL in an unclosed url( or in image-set() passes validation and ships in the sprite | P3 |  | 2026-12-27 |
+| TSK-129 | Fix: A quoted url reference to an id with a space or parenthesis is not renamed, so the paint is lost | P3 |  | 2026-12-27 |
 
 ## Recently Completed
 
