@@ -157,6 +157,19 @@ describe('run: exit codes', () => {
     expect(await exists('svgworm')).toBe(false);
   });
 
+  it.each(['null', '42', '[]', 'false'])(
+    'exits 2 and writes nothing for a config file containing %s',
+    async (content) => {
+      await put('icons/home.svg');
+      await put('svgworm.config.json', content);
+      const { code, stderr } = await exec(['build']);
+      expect(code).toBe(ExitCode.USAGE);
+      expect(stderr).toContain('Invalid configuration');
+      expect(await exists('public')).toBe(false);
+      expect(await exists('svgworm')).toBe(false);
+    },
+  );
+
   it('exits 2 for a config file that is not valid', async () => {
     await put('icons/home.svg');
     await put(

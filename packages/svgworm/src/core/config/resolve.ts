@@ -234,13 +234,13 @@ export const loadConfig = async (options: {
   readonly overrides?: ConfigOverrides;
 }): Promise<ResolvedConfig> => {
   const fromFile = await readConfigFile(options.cwd, options.configFile);
-  const isFileObject = isRecord(fromFile);
-  const merged = isFileObject
-    ? { ...fromFile, ...options.overrides }
-    : (fromFile ?? { ...options.overrides });
+  // Only a missing file means "no config": JSON `null` must fail validation.
+  const fileConfig = fromFile === undefined ? {} : fromFile;
+  if (!isRecord(fileConfig)) return resolveConfig(fileConfig, options.cwd);
+  const merged = { ...fileConfig, ...options.overrides };
   const hasSources =
     options.overrides?.sources !== undefined ||
-    (isFileObject && fromFile['sources'] !== undefined);
+    fileConfig['sources'] !== undefined;
   const cwd = resolve(options.cwd);
   if (!hasSources && !(await isDirectory(join(cwd, DEFAULT_SOURCE)))) {
     throw new ConfigError(
