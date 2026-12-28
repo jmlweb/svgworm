@@ -1,5 +1,15 @@
 # svgworm
 
+## 0.6.2
+
+### Patch Changes
+
+- 19d5915: A config file that contains JSON `null` now fails with `Invalid configuration` and exit code 2, like any other config that is not an object. Before, svgworm ignored it and built with the defaults. A config that is not an object also reports this error when there is no `icons/` folder, instead of saying that the config sets no sources.
+- 458d763: A source's `include` and `exclude` globs now match a file whose name is stored in NFD on disk, such as `café.svg` created on some file systems. The globs and the file path are both compared in NFC, like icon names. Before, an `include` glob silently dropped such a file and an `exclude` glob silently kept it, in `build`, `check` and `watch`.
+- a747f6a: `svgworm build`, `check` and `watch` no longer fail with `path/invalid-encoding` on a file that could never be an icon: a non-`.svg` file, or a file that the source's `include` or `exclude` globs leave out, with a name that is not valid UTF-8. An undecodable `.svg` name that the globs keep, and an undecodable folder name, still fail.
+- a0b044f: `svgworm migrate svgr` now converts a bare import of a package SVG, such as `iconpkg/icons/star.svg`, when pnpm links the package into `node_modules`. It compared the symlinked icon path with the real path Node resolves the import to, so it skipped the import as outside the configured sources.
+- e25a93c: `svgworm migrate svgr` now rewrites a unitless numeric string size, such as `width="24"`, to a number (`width={24}`). It copied the string as written, so `img` and `mask` icons, which the `Icon` sizes with inline CSS, lost their size or rendered at 0x0.
+
 ## 0.6.1
 
 ### Patch Changes
