@@ -144,7 +144,7 @@ export const collectLicenseComments = (root: XastRoot): readonly string[] => {
 };
 
 export const getHref = (element: XastElement): string | undefined =>
-  element.attributes['href'] ?? element.attributes['xlink:href'];
+  element.attributes.href ?? element.attributes['xlink:href'];
 
 /** The id of `url(#id)` (with optional quotes), or undefined for anything else. */
 export const parseUrlId = (value: string): string | undefined =>

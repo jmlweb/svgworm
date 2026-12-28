@@ -448,7 +448,7 @@ const svgSpecifier = (
   }
   const match = SVG_SPECIFIER.exec(specifier.text);
   if (match === null) return { isSvg: false };
-  const query = match.groups?.['query'];
+  const query = match.groups?.query;
   // `?url`, `?raw` and the like are not components.
   if (query !== undefined && !COMPONENT_QUERIES.has(query))
     return { isSvg: false };

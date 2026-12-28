@@ -232,7 +232,7 @@ const detectPackageManager = (
   names: readonly string[],
   pkg: PackageJson | undefined,
 ): PackageManager => {
-  const declared = pkg?.value['packageManager'];
+  const declared = pkg?.value.packageManager;
   if (typeof declared === 'string') {
     const name = declared.split('@')[0];
     if (name === 'pnpm' || name === 'yarn' || name === 'bun') return name;
@@ -271,7 +271,7 @@ const berrySignal = async (
   names: readonly string[],
   pkg: PackageJson | undefined,
 ): Promise<boolean | undefined> => {
-  const declared = pkg?.value['packageManager'];
+  const declared = pkg?.value.packageManager;
   if (typeof declared === 'string') {
     const yarn = /^yarn@(\d+)/.exec(declared);
     return yarn !== null && Number(yarn[1]) >= 2;
@@ -698,8 +698,8 @@ const planScripts = (facts: ProjectFacts, command: string): ScriptsPlan => {
     };
   }
   const scripts =
-    typeof pkg.value['scripts'] === 'object' && pkg.value['scripts'] !== null
-      ? { ...(pkg.value['scripts'] as Record<string, unknown>) }
+    typeof pkg.value.scripts === 'object' && pkg.value.scripts !== null
+      ? { ...(pkg.value.scripts as Record<string, unknown>) }
       : {};
   const edit = facts.runsScriptHooks
     ? addHooks(scripts, command)

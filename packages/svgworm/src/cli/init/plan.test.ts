@@ -1046,7 +1046,7 @@ describe('planInit: package.json scripts per package manager', () => {
       { ...defaultInitOptions(), configFile: 'config/icons.json' },
       berry(app),
     );
-    expect(scriptsOf(plan)['build']).toBe(
+    expect(scriptsOf(plan).build).toBe(
       'svgworm --config config/icons.json && next build',
     );
   });

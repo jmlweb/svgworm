@@ -124,7 +124,7 @@ const TIMING_TARGET = /^\s*([^\s.;+-]+)\.([A-Za-z][A-Za-z0-9]*)/;
 const collectIds = (document: XastElement): ReadonlySet<string> => {
   const ids = new Set<string>();
   walkElements({ type: 'root', children: [document] }, (element) => {
-    const id = element.attributes['id'];
+    const id = element.attributes.id;
     if (id !== undefined) ids.add(id);
   });
   return ids;
@@ -263,7 +263,7 @@ export const validateTree = (
       });
     }
     if (ANIMATING_ELEMENTS.has(local)) {
-      const target = (element.attributes['attributeName'] ?? '').trim();
+      const target = (element.attributes.attributeName ?? '').trim();
       if (isLinkAttribute(target) || /^on/i.test(target)) {
         add(
           DiagnosticCode.FORBIDDEN_ATTRIBUTE,

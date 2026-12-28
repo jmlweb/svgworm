@@ -28,7 +28,7 @@ import { normalize } from '../normalize.ts';
 // a bundler would, next to a fixture manifest with every delivery.
 // vitest.production.config.ts runs this file again with Vue's production build (TSK-103); the
 // default project follows the shell's NODE_ENV.
-const vueProduction = process.env['NODE_ENV'] === 'production';
+const vueProduction = process.env.NODE_ENV === 'production';
 const root = fileURLToPath(new URL('..', import.meta.url));
 // One directory per run: the two conformance projects run this file in parallel.
 let scratch: string;

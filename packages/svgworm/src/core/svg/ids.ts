@@ -29,7 +29,7 @@ export const renameIds = (
 
   walkElements(document, (element) => {
     elements.push(element);
-    const id = element.attributes['id'];
+    const id = element.attributes.id;
     if (id === undefined) return;
     ordinal += 1;
     const renamed = toInternalId(symbolId, ordinal);

@@ -240,7 +240,7 @@ export const loadConfig = async (options: {
   const merged = { ...fileConfig, ...options.overrides };
   const hasSources =
     options.overrides?.sources !== undefined ||
-    fileConfig['sources'] !== undefined;
+    fileConfig.sources !== undefined;
   const cwd = resolve(options.cwd);
   if (!hasSources && !(await isDirectory(join(cwd, DEFAULT_SOURCE)))) {
     throw new ConfigError(

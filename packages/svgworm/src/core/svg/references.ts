@@ -79,11 +79,10 @@ const rectBox = (rect: XastElement): Box | undefined => {
   ) {
     return undefined;
   }
-  const values = [a['x'] ?? '0', a['y'] ?? '0', a['width'], a['height']].map(
-    (value) =>
-      value !== undefined && new RegExp(`^${NUMBER.source}$`, 'i').test(value)
-        ? Number(value)
-        : Number.NaN,
+  const values = [a.x ?? '0', a.y ?? '0', a.width, a.height].map((value) =>
+    value !== undefined && new RegExp(`^${NUMBER.source}$`, 'i').test(value)
+      ? Number(value)
+      : Number.NaN,
   );
   const [x, y, width, height] = values;
   return [x, y, width, height].every(
@@ -160,10 +159,10 @@ const pathBox = (d: string): Box | undefined => {
 };
 
 const isFullViewBoxClip = (clip: XastElement, view: Box): boolean => {
-  const units = clip.attributes['clipPathUnits'];
+  const units = clip.attributes.clipPathUnits;
   if (
     (units !== undefined && units !== 'userSpaceOnUse') ||
-    clip.attributes['transform'] !== undefined ||
+    clip.attributes.transform !== undefined ||
     clip.attributes['clip-path'] !== undefined
   ) {
     return false;
@@ -173,15 +172,15 @@ const isFullViewBoxClip = (clip: XastElement, view: Box): boolean => {
   if (
     children.length !== 1 ||
     child === undefined ||
-    child.attributes['transform'] !== undefined
+    child.attributes.transform !== undefined
   ) {
     return false;
   }
   const box =
     child.name === 'rect'
       ? rectBox(child)
-      : child.name === 'path' && child.attributes['d'] !== undefined
-        ? pathBox(child.attributes['d'])
+      : child.name === 'path' && child.attributes.d !== undefined
+        ? pathBox(child.attributes.d)
         : undefined;
   return box !== undefined && covers(box, view);
 };
@@ -224,7 +223,7 @@ export const dropNoopClips = (root: XastRoot, viewBox: string): number => {
   const visit = (parent: XastParent, isTransformed: boolean): void => {
     parent.children.filter(isElement).forEach((element) => {
       const hasTransform =
-        isTransformed || element.attributes['transform'] !== undefined;
+        isTransformed || element.attributes.transform !== undefined;
       const clipId = parseUrlId(element.attributes['clip-path'] ?? '');
       if (
         clipId !== undefined &&
@@ -241,7 +240,7 @@ export const dropNoopClips = (root: XastRoot, viewBox: string): number => {
 
   let removed = 0;
   walkElements(document, (element, parent) => {
-    const id = element.attributes['id'];
+    const id = element.attributes.id;
     if (
       element.name === 'clipPath' &&
       id !== undefined &&

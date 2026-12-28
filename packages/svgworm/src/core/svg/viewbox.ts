@@ -25,7 +25,7 @@ export const resolveViewBox = (
     ok: false,
     error: { code, file, message },
   });
-  const raw = attributes['viewBox'];
+  const raw = attributes.viewBox;
   if (raw !== undefined) {
     const parts = raw
       .trim()
@@ -45,8 +45,8 @@ export const resolveViewBox = (
     }
     return { ok: true, viewBox: parts.map(String).join(' '), isDerived: false };
   }
-  const width = toLength(attributes['width']);
-  const height = toLength(attributes['height']);
+  const width = toLength(attributes.width);
+  const height = toLength(attributes.height);
   if (width === undefined || height === undefined) {
     return fail(
       DiagnosticCode.MISSING_VIEWBOX,

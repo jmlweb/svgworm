@@ -367,7 +367,7 @@ describe('run: init (R-56)', () => {
       $schema: 'https://unpkg.com/svgworm/svgworm.schema.json',
       sources: ['assets/icons'],
     });
-    expect((await readJson('package.json'))['scripts']).toEqual({
+    expect((await readJson('package.json')).scripts).toEqual({
       dev: 'next dev',
       build: 'next build',
       predev: 'svgworm',
@@ -392,7 +392,7 @@ describe('run: init (R-56)', () => {
     expect(stderr).toContain(
       'warning package.json: Yarn 2+ does not run predev or prebuild, and there is no "dev" script',
     );
-    expect((await readJson('package.json'))['scripts']).toEqual({
+    expect((await readJson('package.json')).scripts).toEqual({
       build: 'svgworm && next build',
     });
 

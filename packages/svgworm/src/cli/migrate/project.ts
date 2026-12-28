@@ -161,7 +161,7 @@ export const readPathAliases = (
   if (options?.paths === undefined) return undefined;
   // baseUrl is deprecated in TypeScript 6 but still common in TypeScript 5 projects.
   const baseUrl: unknown = Reflect.get(options, 'baseUrl');
-  const pathsBase: unknown = options['pathsBasePath'];
+  const pathsBase: unknown = options.pathsBasePath;
   return {
     base:
       typeof baseUrl === 'string'

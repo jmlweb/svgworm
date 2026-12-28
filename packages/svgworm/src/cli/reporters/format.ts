@@ -12,9 +12,9 @@ export const createStyle = (
   env: Readonly<Record<string, string | undefined>>,
 ): Style => {
   const isForced =
-    env['FORCE_COLOR'] !== undefined &&
-    env['FORCE_COLOR'] !== '' &&
-    env['FORCE_COLOR'] !== '0';
+    env.FORCE_COLOR !== undefined &&
+    env.FORCE_COLOR !== '' &&
+    env.FORCE_COLOR !== '0';
   return (format, text) =>
     isForced ? styleText(format, text, { validateStream: false }) : text;
 };

@@ -116,7 +116,7 @@ const numberOr = (value: string | undefined, fallback: number): number =>
 export const indexIds = (root: XastRoot): ReadonlyMap<string, XastElement> => {
   const ids = new Map<string, XastElement>();
   walkElements(root, (element) => {
-    const id = element.attributes['id'];
+    const id = element.attributes.id;
     if (id !== undefined && !ids.has(id)) ids.set(id, element);
   });
   return ids;
@@ -257,14 +257,14 @@ export const collectPaints = (root: XastRoot): PaintAnalysis => {
     useStack: ReadonlySet<string>,
   ): void => {
     const attrs = node.attributes;
-    if (attrs['display'] === 'none') return;
+    if (attrs.display === 'none') return;
     if (NON_RENDERED.has(node.name) && !inherited.viaUse) return;
     if (node.name === 'image' || node.name === 'foreignObject') {
       flags.add(PaintFlag.IMAGE);
       return;
     }
 
-    const colorAttr = attrs['color'];
+    const colorAttr = attrs.color;
     if (colorAttr !== undefined && isVariable(colorAttr)) {
       flags.add(PaintFlag.VARIABLE);
     }
@@ -274,8 +274,8 @@ export const collectPaints = (root: XastRoot): PaintAnalysis => {
       !isVariable(colorAttr)
         ? normalizeColor(colorAttr)
         : CURRENT_COLOR;
-    const fillAttr = attrs['fill'];
-    const strokeAttr = attrs['stroke'];
+    const fillAttr = attrs.fill;
+    const strokeAttr = attrs.stroke;
     const state: State = {
       color: ownColor === CURRENT_COLOR ? inherited.color : ownColor,
       viaUse: false,
@@ -293,14 +293,14 @@ export const collectPaints = (root: XastRoot): PaintAnalysis => {
     };
 
     const filterId =
-      attrs['filter'] === undefined ? undefined : parseUrlId(attrs['filter']);
+      attrs.filter === undefined ? undefined : parseUrlId(attrs.filter);
     const filter = filterId === undefined ? undefined : ids.get(filterId);
     if (filter !== undefined) visitFilter(filter, state);
 
     if (
       SHAPES.has(node.name) &&
-      attrs['opacity'] !== '0' &&
-      attrs['visibility'] !== 'hidden'
+      attrs.opacity !== '0' &&
+      attrs.visibility !== 'hidden'
     ) {
       // A line has no area, so its fill never paints.
       if (node.name !== 'line' && numberOr(state.fillOpacity, 1) !== 0) {
@@ -348,7 +348,7 @@ export const collectPaints = (root: XastRoot): PaintAnalysis => {
 
   // An animated paint has no single value, wherever the animation element sits.
   walkElements(root, (element) => {
-    const target = element.attributes['attributeName'];
+    const target = element.attributes.attributeName;
     if (
       ANIMATION_ELEMENTS.has(element.name) &&
       (element.name === 'animateColor' ||

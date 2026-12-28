@@ -15,8 +15,8 @@ const KEEPS_OWN_PAINT = new Set(['mask', 'clipPath']);
 // A mask inherits paint from where it is declared, not from the element it masks, so its
 // inherited fill must be explicit before the root default changes (LRN-006).
 const freezeMaskFills = (element: XastElement, inheritedFill: string): void => {
-  const fill = element.attributes['fill'] ?? inheritedFill;
-  if (element.name === 'mask' && element.attributes['fill'] === undefined) {
+  const fill = element.attributes.fill ?? inheritedFill;
+  if (element.name === 'mask' && element.attributes.fill === undefined) {
     setAttribute(element, 'fill', fill);
   }
   element.children.filter(isElement).forEach((child) => {

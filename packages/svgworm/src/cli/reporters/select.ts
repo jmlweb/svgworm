@@ -6,7 +6,7 @@ import { createJsonReporter } from './json.ts';
 import { createPlainReporter } from './plain.ts';
 
 export const isCi = (env: CliIo['env']): boolean => {
-  const value = env['CI'];
+  const value = env.CI;
   return (
     value !== undefined && value !== '' && value !== '0' && value !== 'false'
   );
