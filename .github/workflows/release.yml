@@ -13,8 +13,9 @@ name: Release
 #   version  opens or updates the Version PR while changesets are pending, and turns on
 #            auto-merge for it. The PR merges itself once the required checks of the `main`
 #            branch protection pass;
-#   publish  runs only with no pending changesets, inside the `npm-publish` environment
-#            (`main` only, no approval), and is the only job that can mint an npm token.
+#   publish  runs only with no pending changesets and a version that has no git tag yet, inside
+#            the `npm-publish` environment (`main` only, no approval), and is the only job that
+#            can mint an npm token.
 #
 # RELEASE_PAT (fine-grained, this repo only: Contents and Pull requests read/write) is needed
 # because a PR opened with GITHUB_TOKEN does not trigger CI, so the required checks would
@@ -39,6 +40,7 @@ jobs:
     if: github.repository == 'jmlweb/svgworm'
     outputs:
       pending-changesets: ${{ steps.changesets.outputs.pending }}
+      untagged: ${{ steps.tags.outputs.untagged }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Pending changesets?
@@ -47,6 +49,18 @@ jobs:
           count=$(find .changeset -maxdepth 1 -name '*.md' ! -name 'README.md' | wc -l)
           if [ "$count" -gt 0 ]; then echo "pending=true" >> "$GITHUB_OUTPUT"; else echo "pending=false" >> "$GITHUB_OUTPUT"; fi
           echo "$count pending changeset(s)"
+      # npm lists a new version minutes after it is published, so a second run in that window
+      # would publish it again and fail with a 409. The tags exist as soon as the publish ends.
+      - name: Current versions without a tag?
+        id: tags
+        run: |
+          set -euo pipefail
+          untagged=false
+          for manifest in packages/*/package.json; do
+            tag=$(jq -r '"\(.name)@\(.version)"' "$manifest")
+            if [ -z "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then untagged=true; echo "$tag has no tag"; fi
+          done
+          echo "untagged=$untagged" | tee -a "$GITHUB_OUTPUT"
 
   version:
     name: Version PR
@@ -91,7 +105,7 @@ jobs:
   publish:
     name: Publish to npm
     needs: plan
-    if: needs.plan.outputs.pending-changesets == 'false'
+    if: needs.plan.outputs.pending-changesets == 'false' && needs.plan.outputs.untagged == 'true'
     runs-on: ubuntu-latest
     # Not an approval gate: the npm trusted publisher is bound to this environment name, and
     # only `main` may deploy to it.
