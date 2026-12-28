@@ -14,7 +14,7 @@ name: Release
 #            auto-merge for it. The PR merges itself once the required checks of the `main`
 #            branch protection pass;
 #   publish  runs only with no pending changesets, inside the `npm-publish` environment
-#            (required reviewer, `main` only), and is the only job that can mint an npm token.
+#            (`main` only, no approval), and is the only job that can mint an npm token.
 #
 # RELEASE_PAT (fine-grained, this repo only: Contents and Pull requests read/write) is needed
 # because a PR opened with GITHUB_TOKEN does not trigger CI, so the required checks would
@@ -93,8 +93,8 @@ jobs:
     needs: plan
     if: needs.plan.outputs.pending-changesets == 'false'
     runs-on: ubuntu-latest
-    # Waits for the maintainer's approval (Actions → Review deployments) before anything
-    # below runs; the npm trusted publisher is bound to this environment name.
+    # Not an approval gate: the npm trusted publisher is bound to this environment name, and
+    # only `main` may deploy to it.
     environment: npm-publish
     permissions:
       contents: write

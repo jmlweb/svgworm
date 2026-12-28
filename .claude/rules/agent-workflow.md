@@ -41,13 +41,13 @@ When asked to work through the backlog without supervision:
 - One commit per task, with backlog moves in their own commit.
 - Push only with explicit permission. If the user says to push once at the end, keep every commit local until then.
 - Block a task that needs the maintainer's accounts or a decision only they can make (publishing, posting, npmjs.com or GitHub settings) with `/flowstate:block-task` and a one-line reason, then move on.
-- Never approve the `npm-publish` deployment unless the user asks for it in that session. Publishing is irreversible.
+- Merging a PR with a changeset to `main` publishes to npm with no further approval (`docs/release.md`), and publishing is irreversible. Treat that merge as the release decision.
 - Finish with a recap: commits, blocked tasks with reasons, deviations from the plan, and decisions the user should review.
 
 ## Outward actions
 
 - Before posting a PR comment, review, issue or any other public text, show the exact title and body and get a yes for each action.
-- Merging a PR, deploying to production, and changes that weaken required checks or the release approval need the user's explicit request.
+- Merging a PR, deploying to production, and changes that weaken required checks or the release flow need the user's explicit request.
 
 ## Library docs
 
