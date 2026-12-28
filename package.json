@@ -16,6 +16,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "determinism:fingerprint": "node scripts/fingerprint-fixtures.mjs",
+    "check:macos": "node scripts/check-macos.mjs",
     "check:packages": "pnpm -r check:package",
     "example:build": "pnpm --filter svgworm-example-next-app-router build",
     "example:check": "pnpm --filter svgworm-example-next-app-router check && pnpm example:build && pnpm --filter svgworm-example-next-app-router check:client-js",

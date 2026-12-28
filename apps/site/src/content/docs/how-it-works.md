@@ -90,7 +90,7 @@ The same input gives **byte-identical output** on every OS and every run. How:
 - **Hashes:** they come from content only.
 - **No ambient input:** nothing reads the clock, the locale or an absolute path.
 
-CI builds the fixture set on Linux, macOS and Windows and compares the fingerprints.
+CI builds the fixture set on Linux and Windows and compares the fingerprints. macOS is compared before each release.
 
 The practical effect: committed output never changes without an icon changing. So `svgworm check` is a reliable gate, and a review diff shows exactly what an icon change did.
 

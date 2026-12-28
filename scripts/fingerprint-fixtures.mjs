@@ -1,6 +1,6 @@
 // Compiles fixtures/**/*.svg with the built core and fingerprints every generated file
-// plus the sorted errors of the invalid fixtures. CI runs it on Linux, macOS and Windows and
-// requires byte-identical output (principle 2). Usage: node scripts/fingerprint-fixtures.mjs [outFile]
+// plus the sorted errors of the invalid fixtures. CI runs it on Linux and Windows, and
+// check-macos.mjs on macOS; the output must be byte-identical (principle 2). Usage: node scripts/fingerprint-fixtures.mjs [outFile]
 import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';

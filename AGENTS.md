@@ -44,7 +44,8 @@ Requires Node `^22.20 || >=24.11` and pnpm (pinned by `packageManager`; use Core
 | `pnpm format` / `pnpm format:check` | Oxfmt write / check (Markdown is excluded) |
 | `pnpm commitlint` | Check a commit message (stdin or `--from`/`--to`); a husky `commit-msg` hook runs it on every commit |
 | `pnpm check:packages` | publint and Are the Types Wrong on each package (run `pnpm build` first) |
-| `pnpm determinism:fingerprint` | Fingerprint `fixtures/**/*.svg` with the built core (run `pnpm build` first). CI requires identical output on Linux, macOS, and Windows |
+| `pnpm determinism:fingerprint` | Fingerprint `fixtures/**/*.svg` with the built core (run `pnpm build` first). CI requires identical output on Linux and Windows; `pnpm check:macos` compares macOS |
+| `pnpm check:macos` | On a Mac: build, tests on the current Node, and the fingerprint compared with the Linux one from CI for the same commit (needs `gh`, a clean tree and a CI run; exits 1 when it cannot compare). CI has no macOS jobs, so run it before a release and after changes to paths, file watching or Unicode names |
 | `pnpm example:build` / `pnpm example:check` | Build the Next.js 16 example in `examples/next-app-router` with Turbopack, or check it: committed svgworm output current, then build, then no icon code in client chunks (run `pnpm build` first) |
 | `pnpm example:vite:build` / `pnpm example:vite:check` | Build the Vite + React example in `examples/vite-react`, or check it: committed svgworm output current, then build, then the bundle references the hashed sprite, also under a `base` (run `pnpm build` first) |
 | `pnpm site:build` / `pnpm site:check` | Build the landing page in `apps/site` with Astro, or check it: committed svgworm output current, then build, then every icon from the hashed sprite (run `pnpm build` first) |
@@ -53,7 +54,7 @@ Requires Node `^22.20 || >=24.11` and pnpm (pinned by `packageManager`; use Core
 | `pnpm verify` | build, lint, format check, typecheck, tests and package checks. Not TS 7, determinism, the examples, the site or the render matrix |
 | `pnpm changeset` | Record a changeset for a user-facing change |
 
-CI (`.github/workflows/ci.yml`) runs on every PR: quality checks, tests on Linux, macOS, and Windows with Node 22, 24, and 26, a TypeScript 7 typecheck, the cross-OS determinism comparison, the Next.js example (Turbopack build and zero-client-JS check), the Vite example, the site check, the browser rendering matrix on Linux (Playwright; `git diff --exit-code tests/render/matrix.json`), commit messages checked with commitlint over the PR range, and a changeset reminder. `.github/workflows/site.yml` deploys `apps/site`: production from `main`, a preview per same-repo PR.
+CI (`.github/workflows/ci.yml`) runs on every PR: quality checks, tests on Linux and Windows with Node 22, 24, and 26 (macOS runs locally, `pnpm check:macos`), a TypeScript 7 typecheck, the cross-OS determinism comparison, the Next.js example (Turbopack build and zero-client-JS check), the Vite example, the site check, the browser rendering matrix on Linux (Playwright; `git diff --exit-code tests/render/matrix.json`), commit messages checked with commitlint over the PR range, and a changeset reminder. `.github/workflows/site.yml` deploys `apps/site`: production from `main`, a preview per same-repo PR.
 
 ### Shared tooling (jmlweb/tooling)
 

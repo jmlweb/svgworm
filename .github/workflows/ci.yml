@@ -31,13 +31,15 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm check:packages
 
+  # No macOS: hosted runners are often unavailable and the jobs end cancelled. The maintainer runs
+  # `pnpm check:macos` instead (docs/release.md).
   test:
     name: Test (${{ matrix.os }}, Node ${{ matrix.node }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         node: [22, 24, 26]
     steps:
       - uses: actions/checkout@v7
@@ -66,14 +68,15 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck:ts7
 
-  # Same input, three operating systems: the fingerprint must be byte-identical (principle 2).
+  # Same input, different operating systems: the fingerprint must be byte-identical (principle 2).
+  # `pnpm check:macos` compares macOS with the Linux artifact uploaded here.
   determinism:
     name: Determinism fingerprint (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -105,9 +108,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(ls fingerprints | wc -l)" -eq 3
+          test "$(ls fingerprints | wc -l)" -eq 2
           test -s fingerprints/fingerprint-ubuntu-latest/fingerprint.txt
-          cmp fingerprints/fingerprint-ubuntu-latest/fingerprint.txt fingerprints/fingerprint-macos-latest/fingerprint.txt
           cmp fingerprints/fingerprint-ubuntu-latest/fingerprint.txt fingerprints/fingerprint-windows-latest/fingerprint.txt
           wc -l fingerprints/fingerprint-ubuntu-latest/fingerprint.txt
 

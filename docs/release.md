@@ -9,6 +9,8 @@ How a version of `svgworm` and `@svgworm/react` reaches npm. Decided in [ADR-000
 
 ## Every release
 
+**Before approving the `npm-publish` deployment**, run `pnpm check:macos` on a Mac, on an up-to-date `main` (the merged Version PR) once its CI run has finished. CI has no macOS jobs, because hosted macOS runners are often unavailable, and the Version PR merges itself without this check.
+
 The `Release` workflow (`.github/workflows/release.yml`) runs on every push to `main`, in three jobs:
 
 - **plan** counts the pending changesets with a read-only token. It runs no tests: every change reaches `main` through CI.
@@ -31,7 +33,7 @@ After it finishes:
 
 1. **`RELEASE_PAT` secret**: a fine-grained personal access token, this repository only, with *Contents* and *Pull requests* read and write. Add it with `gh secret set RELEASE_PAT`. Set an expiry and renew it; when it lapses the `version` job fails and no Version PR is opened.
 2. **Allow auto-merge**: `gh api -X PATCH repos/jmlweb/svgworm -F allow_auto_merge=true`.
-3. **Require the CI checks on `main`** (Settings → Branches, or the API): the jobs of `ci.yml` (lint and format, tests on the three OSes, TypeScript 7, determinism, the examples, the site, the rendering matrix). Without required checks `gh pr merge --auto` fails instead of merging. Do not enforce the rules for admins, so direct pushes by the maintainer keep working.
+3. **Require the CI checks on `main`** (Settings → Branches, or the API): the jobs of `ci.yml` (lint and format, tests on Linux and Windows, TypeScript 7, determinism, the examples, the site, the rendering matrix). Without required checks `gh pr merge --auto` fails instead of merging. Do not enforce the rules for admins, so direct pushes by the maintainer keep working.
 
 ## One-time setup (maintainer, needs npm login)
 
