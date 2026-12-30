@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 11 |
+| Pending | 14 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 109 |
@@ -33,6 +33,9 @@
 | TSK-127 | Fix: An attribute with a custom namespace prefix leaves the sprite not well-formed, so the icons after it render blank | P2 |  | 2026-12-27 |
 | TSK-128 | Fix: An external URL in an unclosed url( or in image-set() passes validation and ships in the sprite | P3 |  | 2026-12-27 |
 | TSK-129 | Fix: A quoted url reference to an id with a space or parenthesis is not renamed, so the paint is lost | P3 |  | 2026-12-27 |
+| TSK-130 | Fix: A SMIL-animated icon is frozen on its static frame or blank, because it is delivered through an external use | P3 |  | 2026-12-30 |
+| TSK-131 | Fix: CSS custom properties set on the root svg are dropped, so var() paints lose their color | P3 |  | 2026-12-30 |
+| TSK-132 | Fix: watch ignores a folder with a dot in its name being moved out, so its icons stay in the sprite | P4 |  | 2026-12-30 |
 
 ## Recently Completed
 
