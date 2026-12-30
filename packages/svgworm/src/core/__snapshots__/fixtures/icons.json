@@ -115,6 +115,11 @@
     "delivery": "use"
   },
   {
+    "name": "namespaces/custom-prefix",
+    "color": "mono",
+    "delivery": "use"
+  },
+  {
     "name": "nested-svg/nested",
     "color": "mono",
     "delivery": "use"

@@ -22,9 +22,10 @@ The sprite is an external file rather than an inline `<svg>` in the HTML. That w
 
 The file name carries the first 8 hex characters of the SHA-256 of its bytes. So it can be served with a year-long cache and still update the moment its content changes.
 
-Before an icon goes into the sprite, svgworm does five things:
+Before an icon goes into the sprite, svgworm does six things:
 
 - **Validates it:** no scripts, no event handlers, no references to other files.
+- **Drops foreign namespaces:** attributes and elements that design tools add under their own prefix, such as `svgjs:id`. An SVG element with a prefix (`<s:path>`) loses only the prefix.
 - **Inlines `<style>` rules into attributes**, so one icon's CSS can never reach another.
 - **Optimizes it** with [svgo](https://svgo.dev) using a fixed configuration.
 - **Prefixes every internal id** (gradients, masks, clip paths) with the symbol id, so two icons never collide.

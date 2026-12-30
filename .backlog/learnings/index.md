@@ -81,3 +81,5 @@
 | LRN-075 | A red main run can be macOS runner cancellations, not the merged change | ci, macos, flaky | active | 2026-12-12 |
 | LRN-076 | Stat an undecodable file name through a Buffer path, not the lossy string | core, discovery, unicode, fs | active | 2026-12-18 |
 | LRN-077 | path.matchesGlob compares code units, so NFD file names miss NFC globs | core, unicode, globs | active | 2026-12-21 |
+| LRN-078 | svgo's removeXlink leaves xlink attributes on legacy elements and mishandles a rebound prefix | svg, svgo, xlink, namespaces | active | 2026-12-30 |
+| LRN-079 | Run the WebKit render check without sudo by adding the missing libraries to its own folder | testing, webkit, playwright, tooling | active | 2026-12-30 |

@@ -4,8 +4,8 @@ export const manifest = {
   "sprites": {
     "icons": {
       "sprite": {
-        "file": "icons.c676df53.svg",
-        "url": "/icons/icons.c676df53.svg"
+        "file": "icons.f09143ea.svg",
+        "url": "/icons/icons.f09143ea.svg"
       },
       "stack": {
         "file": "icons.stack.d2afff96.svg",
@@ -173,6 +173,13 @@ export const manifest = {
       "id": "i-multicolor--flat-color-about",
       "viewBox": "0 0 48 48",
       "color": "multicolor",
+      "delivery": "use"
+    },
+    "namespaces/custom-prefix": {
+      "sprite": "icons",
+      "id": "i-namespaces--custom-prefix",
+      "viewBox": "0 0 24 24",
+      "color": "mono",
       "delivery": "use"
     },
     "nested-svg/nested": {

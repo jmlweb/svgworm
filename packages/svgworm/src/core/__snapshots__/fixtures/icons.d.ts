@@ -23,6 +23,7 @@ export type IconName =
   | "mono-fill/simple-icons-github"
   | "multicolor/flag-es"
   | "multicolor/flat-color-about"
+  | "namespaces/custom-prefix"
   | "nested-svg/nested"
   | "non-ascii/café"
   | "non-ascii/日本"

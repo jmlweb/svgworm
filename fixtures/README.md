@@ -16,6 +16,7 @@ The large accuracy corpus (31k icons) is not committed. It is rebuilt from pinne
 | `mask/` | `knockout.svg`: white/black mask on a mono shape. `logos-nextjs.svg`: real-world mask | `knockout` mono with the mask untouched; ids prefixed |
 | `clip-path/` | `clipPath` geometry | clip content is never recolored; ids prefixed |
 | `filter/` | SVG filter on a logo | colors from filters count; external rendering checked in TSK-002 ([Q-01](../docs/open-questions.md)) |
+| `namespaces/` | `custom-prefix.svg`: attributes and an element under a custom prefix (`svgjs:`), and an SVG element under its own prefix (`<s:path>`) | mono; foreign attributes and elements are dropped, `<s:path>` becomes `<path>`, and the icons after it still render (RPT-033) |
 | `nested-svg/` | `<svg>` inside the root `<svg>` | handled by an AST transform, not string replacement (prototype lesson) |
 | `style/` | Illustrator-style `<style>` class rules (mono and multicolor). `unscopable-media.svg` has an `@media` rule that can't be inlined | inlined to attributes; `unscopable-media` is an error ([Q-04](../docs/open-questions.md)) |
 | `internal-refs/` | `<use href="#id">` and other internal references | references followed; ids prefixed per icon |
