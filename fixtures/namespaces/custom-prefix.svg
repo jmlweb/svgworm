@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:s="http://www.w3.org/2000/svg" xmlns:svgjs="http://svgjs.dev/svgjs" xmlns:xlink="http://www.w3.org/1999/xlink" svgjs:data="{}" viewBox="0 0 24 24">
+  <svgjs:layer><path d="M0 0h24v24H0z"/></svgjs:layer>
+  <defs><path id="bar" svgjs:id="SvgjsPath1000" d="M4 4h16v4H4z"/></defs>
+  <use xlink:href="#bar"/>
+  <s:path svgjs:id="SvgjsPath1001" d="M4 16h16v4H4z"/>
+</svg>

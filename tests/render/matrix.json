@@ -85,6 +85,10 @@
       "use": "pass",
       "use-inject": "pass"
     },
+    "namespaces/custom-prefix": {
+      "use": "pass",
+      "use-inject": "pass"
+    },
     "nested-svg/nested": {
       "use": "pass",
       "use-inject": "pass"
@@ -216,6 +220,10 @@
       "use": "pass",
       "use-inject": "pass"
     },
+    "namespaces/custom-prefix": {
+      "use": "pass",
+      "use-inject": "pass"
+    },
     "nested-svg/nested": {
       "use": "pass",
       "use-inject": "pass"
@@ -344,6 +352,10 @@
       "use-inject": "pass"
     },
     "multicolor/flat-color-about": {
+      "use": "pass",
+      "use-inject": "pass"
+    },
+    "namespaces/custom-prefix": {
       "use": "pass",
       "use-inject": "pass"
     },

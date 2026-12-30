@@ -7,6 +7,11 @@ import { describePaintFlag } from './color/paint.ts';
 import { rewriteToCurrentColor } from './color/rewrite.ts';
 import { renameIds } from './ids.ts';
 import {
+  dropForeignElements,
+  dropPrefixedAttributes,
+  normalizeNamespaces,
+} from './namespaces.ts';
+import {
   findLeftoverStyles,
   OPTIMIZE_PLUGINS,
   STYLE_PLUGINS,
@@ -144,10 +149,12 @@ export const transformIcon = (input: TransformInput): TransformResult => {
     name: 'svgworm-intake',
     fn: (root) => {
       stage = Stage.SVGWORM;
+      normalizeNamespaces(root);
       const errors = validateTree(root, file);
       if (errors.length > 0) throw new Rejection(errors);
       // Read before the optimize plugins run: the preset strips every comment, license or not.
       licenses = collectLicenseComments(root);
+      dropForeignElements(root);
       // A copy, because the style plugins write to the root's attributes.
       const resolved = resolveViewBox(
         { ...getDocumentElement(root)?.attributes },
@@ -195,6 +202,7 @@ export const transformIcon = (input: TransformInput): TransformResult => {
 
       walkElements(root, (element) => {
         removeAttribute(element, 'class');
+        dropPrefixedAttributes(element);
       });
       dropNoopClips(root, viewBox.viewBox);
       renameIds(root, input.symbolId);

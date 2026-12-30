@@ -1,4 +1,5 @@
 import { DiagnosticCode, type Diagnostic } from '../errors.ts';
+import { walkSvgElements } from './namespaces.ts';
 import {
   getDocumentElement,
   getTextContent,
@@ -123,7 +124,7 @@ const TIMING_TARGET = /^\s*([^\s.;+-]+)\.([A-Za-z][A-Za-z0-9]*)/;
 
 const collectIds = (document: XastElement): ReadonlySet<string> => {
   const ids = new Set<string>();
-  walkElements({ type: 'root', children: [document] }, (element) => {
+  walkSvgElements({ type: 'root', children: [document] }, (element) => {
     const id = element.attributes.id;
     if (id !== undefined) ids.add(id);
   });
@@ -134,6 +135,7 @@ const collectIds = (document: XastElement): ReadonlySet<string> => {
  * Finds every internal reference to an id the file does not define: `href`, `url(#…)` in an
  * attribute or a `<style>`, and SMIL `begin`/`end`. The browser renders such a reference as
  * nothing, and `renameIds` cannot scope it, so it is an error, not a silent blank icon.
+ * Foreign elements are left out on both sides, because the transform drops them.
  */
 const findMissingReferences = (
   document: XastElement,
@@ -154,7 +156,7 @@ const findMissingReferences = (
       }
     });
   };
-  walkElements({ type: 'root', children: [document] }, (element) => {
+  walkSvgElements({ type: 'root', children: [document] }, (element) => {
     const owner = `<${element.name}>`;
     if (localName(element.name) === 'style') {
       checkUrls(owner, getTextContent(element));
