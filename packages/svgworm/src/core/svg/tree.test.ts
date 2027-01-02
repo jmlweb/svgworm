@@ -1,7 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
-import { getSvgRoot, parseSvgTree, parseUrlId, walkElements } from './tree.ts';
+import {
+  getSvgRoot,
+  mutateSvgTree,
+  parseSvgTree,
+  parseUrlId,
+  unwrapDocumentElement,
+  walkElements,
+} from './tree.ts';
 import { decodeSource, validateTree } from './validate.ts';
 
 const fixture = (name: string): string =>
@@ -209,5 +216,22 @@ describe('validateTree', () => {
         '<svg viewBox="0 0 1 1"><rect fill="red"><animate attributeName="fill" to="blue"/></rect><image href="data:image/webp;base64,AAAA"/></svg>',
       ),
     ).toEqual([]);
+  });
+});
+
+describe('unwrapDocumentElement (TSK-123)', () => {
+  const inner = (text: string) =>
+    mutateSvgTree(text, unwrapDocumentElement).data;
+
+  it.each([
+    ['a single root', '<svg viewBox="0 0 1 1"><g id="a"/></svg>'],
+    ['a second root', '<svg><g id="a"/></svg><svg><path d="M0 0"/></svg>'],
+    ['a prolog and comments', '<!DOCTYPE svg><!-- a --><svg><g id="a"/></svg>'],
+  ])('serializes only the children of the first element: %s', (_, text) => {
+    expect(inner(text)).toBe('<g id="a"/>');
+  });
+
+  it('serializes an empty element to nothing', () => {
+    expect(inner('<svg/>')).toBe('');
   });
 });

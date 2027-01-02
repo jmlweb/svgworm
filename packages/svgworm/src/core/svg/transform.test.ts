@@ -343,3 +343,52 @@ describe('transformIcon: references to ids the icon does not define (TSK-111)', 
     expect(result.ok).toBe(true);
   });
 });
+
+describe('transformIcon: one root element per document (TSK-123)', () => {
+  const root =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0z"/></svg>';
+  const transform = (markup: string) =>
+    transformIcon({ ...input, content: new TextEncoder().encode(markup) });
+
+  it.each([
+    ['a trailing <svg/>', '<svg/>', 'svg'],
+    ['a trailing <g/>', '<g/>', 'g'],
+    [
+      'a second root with an event handler',
+      '<svg onload="alert(1)"><path d="M0 0h1v1z"/></svg>',
+      'svg',
+    ],
+    [
+      'a second root with an external href',
+      '<svg><image href="https://evil.example/x.png"/></svg>',
+      'svg',
+    ],
+    ['a second root after a comment', '<!-- c --><g/>', 'g'],
+  ])('rejects %s', (_, trailing, name) => {
+    expect(transform(root + trailing)).toStrictEqual({
+      ok: false,
+      errors: [
+        {
+          code: DiagnosticCode.INVALID_XML,
+          file: 'icons/home.svg',
+          message: `file has more than one root element: <${name}> follows the root <svg>`,
+        },
+      ],
+    });
+  });
+
+  it('accepts a prolog and comments around the single root', () => {
+    expect(
+      transform(
+        `<?xml version="1.0"?><!DOCTYPE svg><!-- a -->${root}<!-- b -->`,
+      ),
+    ).toStrictEqual(transform(root));
+  });
+
+  it('has empty inner markup for an empty root', () => {
+    expect(transform('<svg viewBox="0 0 24 24"/>')).toMatchObject({
+      ok: true,
+      icon: { inner: '' },
+    });
+  });
+});
