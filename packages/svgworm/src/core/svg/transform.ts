@@ -23,6 +23,7 @@ import {
   getDocumentElement,
   removeAttribute,
   SERIALIZE_OPTIONS,
+  unwrapDocumentElement,
   walkElements,
 } from './tree.ts';
 import { decodeSource, validateTree } from './validate.ts';
@@ -69,14 +70,6 @@ const isRootOnly = (name: string): boolean =>
   name === 'xmlns' ||
   name.startsWith('xmlns:') ||
   name.startsWith('xml:');
-
-const EMPTY_ROOT = '<svg/>';
-
-const sliceInner = (serialized: string): string => {
-  if (serialized === EMPTY_ROOT) return '';
-  // The root has no attributes at this point, so its tags are exactly `<svg>` and `</svg>`.
-  return serialized.slice('<svg>'.length, serialized.length - '</svg>'.length);
-};
 
 const fail = (errors: readonly Diagnostic[]): TransformResult => ({
   ok: false,
@@ -204,10 +197,8 @@ export const transformIcon = (input: TransformInput): TransformResult => {
       const attributes = Object.entries(document?.attributes ?? {}).filter(
         ([name]) => !isRootOnly(name),
       );
-      // Leave `<svg>` bare so the inner markup can be sliced out of the serialization.
-      Object.keys(document?.attributes ?? {}).forEach((name) => {
-        if (document !== undefined) removeAttribute(document, name);
-      });
+      // The symbol replaces the root `<svg>`, so only its children are serialized.
+      unwrapDocumentElement(root);
       outcome = {
         color: isRecolored ? ColorKind.MONO : ColorKind.MULTICOLOR,
         hasReferences,
@@ -255,7 +246,7 @@ export const transformIcon = (input: TransformInput): TransformResult => {
       delivery: toDelivery(color, hasReferences),
       licenses,
       attributes,
-      inner: sliceInner(serialized),
+      inner: serialized,
     },
   };
 };

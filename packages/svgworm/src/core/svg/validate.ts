@@ -2,6 +2,7 @@ import { DiagnosticCode, type Diagnostic } from '../errors.ts';
 import {
   getDocumentElement,
   getTextContent,
+  isElement,
   walkElements,
   type XastElement,
   type XastRoot,
@@ -202,6 +203,18 @@ export const validateTree = (
           document === undefined
             ? 'file has no root element'
             : `root element is <${document.name}>, expected <svg>`,
+      },
+    ];
+  }
+  // svgo's parser accepts several root elements, which XML does not allow. Everything after
+  // this point looks at the first one only, so a second one must not get through.
+  const [, extraRoot] = root.children.filter(isElement);
+  if (extraRoot !== undefined) {
+    return [
+      {
+        code: DiagnosticCode.INVALID_XML,
+        file,
+        message: `file has more than one root element: <${extraRoot.name}> follows the root <svg>`,
       },
     ];
   }
