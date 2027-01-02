@@ -100,6 +100,19 @@ describe('build', () => {
     expect(await exists('svgworm')).toBe(false);
   });
 
+  it('writes nothing when a file has a second root element (TSK-123)', async () => {
+    await put('icons/home.svg');
+    await put('icons/evil.svg', `${svg}<svg onload="alert(1)"/>`);
+    const result = await build(config());
+    expect(result.ok).toBe(false);
+    if (!result.ok)
+      expect(result.errors.map(({ code, file }) => [code, file])).toEqual([
+        [DiagnosticCode.INVALID_XML, 'icons/evil.svg'],
+      ]);
+    expect(await exists('public')).toBe(false);
+    expect(await exists('svgworm')).toBe(false);
+  });
+
   it('keeps previous output when the new input is invalid', async () => {
     await put('icons/home.svg');
     await build(config());

@@ -77,8 +77,8 @@ export const mutateSvgTree = <T>(
   return { data, result: outcome.value };
 };
 
-// svgo trees are mutable by design and plugins edit them in place, so these two helpers are
-// the only places that write to a node.
+// svgo trees are mutable by design and plugins edit them in place, so the helpers
+// below are the only places that write to a node.
 export const setAttribute = (
   element: XastElement,
   name: string,
@@ -103,6 +103,15 @@ export const isElement = (node: XastChild | XastRoot): node is XastElement =>
 /** The first element child of the document, whatever its name. */
 export const getDocumentElement = (root: XastRoot): XastElement | undefined =>
   root.children.find(isElement);
+
+/**
+ * Replaces the document's content with the children of its first element, so that the
+ * document serializes to exactly that element's inner markup.
+ */
+export const unwrapDocumentElement = (root: XastRoot): void => {
+  // eslint-disable-next-line no-param-reassign
+  root.children = getDocumentElement(root)?.children ?? [];
+};
 
 export const getSvgRoot = (root: XastRoot): XastElement | undefined => {
   const element = getDocumentElement(root);
