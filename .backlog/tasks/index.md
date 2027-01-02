@@ -4,7 +4,7 @@
 
 | Status | Count |
 |--------|-------|
-| Pending | 13 |
+| Pending | 16 |
 | Active | 3 |
 | Blocked | 3 |
 | Complete | 110 |
@@ -35,6 +35,9 @@
 | TSK-130 | Fix: A SMIL-animated icon is frozen on its static frame or blank, because it is delivered through an external use | P3 |  | 2026-12-30 |
 | TSK-131 | Fix: CSS custom properties set on the root svg are dropped, so var() paints lose their color | P3 |  | 2026-12-30 |
 | TSK-132 | Fix: watch ignores a folder with a dot in its name being moved out, so its icons stay in the sprite | P4 |  | 2026-12-30 |
+| TSK-133 | Fix: A transform on the root svg moves the icon out of its box, so it renders blank or misplaced | P3 |  | 2027-01-02 |
+| TSK-134 | Fix: A mono icon whose mask inherits an explicit fill, stroke or color renders blank | P3 |  | 2027-01-02 |
+| TSK-135 | Fix: A mono icon painted with a translucent color loses its alpha and renders fully opaque | P3 |  | 2027-01-02 |
 
 ## Recently Completed
 
